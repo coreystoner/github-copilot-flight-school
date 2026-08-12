@@ -702,26 +702,17 @@ Alt+[      Previous suggestion</div>
           </div>
           <div class="card">
             <h3>Lab: Generate a small function</h3>
-            <p>Work inside the real <code>sample-app</code> folder. This application uses JavaScript, so create <code>src/active-users.js</code> for this warm-up; the other tabs show how the same technique transfers to other languages.</p>
+            <p>Work inside the real <code>sample-app</code> folder. You will add one tiny JavaScript helper related to the task list.</p>
             <div class="timeline">
-              <div class="timeline-row"><div class="timeline-time">Step 1</div><div class="timeline-line"></div><div class="timeline-content"><h3>Create the file</h3><p>In VS Code Explorer, right-click <code>src</code>, select <strong>New File</strong>, and name it <code>active-users.js</code>.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 1</div><div class="timeline-line"></div><div class="timeline-content"><h3>Create the file</h3><p>In VS Code Explorer, right-click <code>src</code>, select <strong>New File</strong>, and name it <code>task-summary.js</code>.</p></div></div>
               <div class="timeline-row"><div class="timeline-time">Step 2</div><div class="timeline-line"></div><div class="timeline-content"><h3>Type—do not paste—the starter</h3><p>Type the two lines shown in your language tab. Typing gives Copilot a chance to react to your intent. After the signature, press Enter and pause for 1–3 seconds.</p></div></div>
               <div class="timeline-row"><div class="timeline-time">Step 3</div><div class="timeline-line"></div><div class="timeline-content"><h3>Inspect the gray suggestion</h3><p>Read the proposed body before accepting it. If no suggestion appears, press Enter once more, confirm Copilot is enabled, or add a sample input as a comment.</p></div></div>
               <div class="timeline-row"><div class="timeline-time">Step 4</div><div class="timeline-line"></div><div class="timeline-content"><h3>Practice control</h3><p>Press <strong>Esc</strong> once to reject a suggestion. Pause for another suggestion, then press <strong>Tab</strong> only if you understand it.</p></div></div>
-              <div class="timeline-row"><div class="timeline-time">Step 5</div><div class="timeline-line"></div><div class="timeline-content"><h3>Ask Chat to review</h3><p>Select the generated function, open Copilot Chat, and ask: <code>Review this function. What assumptions did it make about uniqueness, missing names, and sort order?</code></p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 5</div><div class="timeline-line"></div><div class="timeline-content"><h3>Ask Chat to explain</h3><p>Select the generated function, open Copilot Chat, and ask: <code>Explain this function in plain English. What happens if tasks is empty?</code></p></div></div>
             </div>
-            <div class="tabs">
-              <button class="tab active" data-tab="js">JavaScript</button>
-              <button class="tab" data-tab="python">Python</button>
-              <button class="tab" data-tab="csharp">C#</button>
-            </div>
-            <div class="tab-panel active" data-panel="js"><div class="codebox"><button class="copy">Copy</button>// Return unique active users, sorted by last name
-function getActiveUsers(users) {</div></div>
-            <div class="tab-panel" data-panel="python"><div class="codebox"><button class="copy">Copy</button># Return unique active users, sorted by last name
-def get_active_users(users):</div></div>
-            <div class="tab-panel" data-panel="csharp"><div class="codebox"><button class="copy">Copy</button>// Return unique active users, sorted by last name
-IEnumerable&lt;User&gt; GetActiveUsers(IEnumerable&lt;User&gt; users) {</div></div>
-            <div class="callout"><strong>Expected result:</strong> You should have one saved source file containing a generated function, plus a Copilot Chat response that identifies unstated assumptions. The exact implementation may differ—that variation is part of the lesson.</div>
+            <div class="codebox"><button class="copy">Copy</button>// Count tasks that are not completed
+function countOpenTasks(tasks) {</div>
+            <div class="callout"><strong>Expected result:</strong> Copilot will likely suggest a short filter or loop. The exact code may differ, but an empty array should return <code>0</code>.</div>
           </div>
           <div class="checklist">
             <label class="check-row"><input type="checkbox" data-check="i1"><span>I generated a function from intent and reviewed its assumptions.</span></label>
@@ -771,8 +762,8 @@ IEnumerable&lt;User&gt; GetActiveUsers(IEnumerable&lt;User&gt; users) {</div></d
             <table>
               <tr><th>Technique</th><th>Use it when</th><th>Example</th></tr>
               <tr><td>Selection</td><td>The question concerns a specific block</td><td>“Explain the selected race condition.”</td></tr>
-              <tr><td>File or symbol reference</td><td>Known code contains the answer</td><td>“Follow the pattern in UserService.”</td></tr>
-              <tr><td>Repository context</td><td>The task crosses the codebase</td><td>“Where is authorization enforced?”</td></tr>
+              <tr><td>File or symbol reference</td><td>Known code contains the answer</td><td>“Explain <code>listTasks</code> in task-service.js.”</td></tr>
+              <tr><td>Repository context</td><td>The task crosses the codebase</td><td>“How does GET /api/tasks return data?”</td></tr>
               <tr><td>Terminal output</td><td>A command failed</td><td>“Diagnose this test failure; do not change production behavior.”</td></tr>
               <tr><td>Image or screenshot</td><td>UI or visual state matters</td><td>“Recreate this layout using our existing components.”</td></tr>
             </table>
@@ -788,7 +779,7 @@ IEnumerable&lt;User&gt; GetActiveUsers(IEnumerable&lt;User&gt; users) {</div></d
             <div><div class="eyebrow">Module 4 · Explore and explain</div><h2>Turn an unfamiliar repo into a map</h2><p>Use Copilot to trace architecture, data flow, dependencies, history, and operational behavior.</p></div>
             <span class="pill">10 minutes</span>
           </div>
-          <div class="callout"><strong>Use the actual codebase:</strong> Confirm the <code>sample-app</code> folder is open. Its login route, token code, in-memory store, protected routes, and tests make every question below answerable from evidence.</div>
+          <div class="callout"><strong>Use the actual codebase:</strong> Confirm the <code>sample-app</code> folder is open. It has one resource—tasks—and only three runtime files in the main request path.</div>
           <div class="card">
             <h3>Ask in layers</h3>
             <div class="timeline">
@@ -799,26 +790,27 @@ IEnumerable&lt;User&gt; GetActiveUsers(IEnumerable&lt;User&gt; users) {</div></d
             </div>
           </div>
           <div class="card">
-            <h3>Lab: Trace a real login request</h3>
+            <h3>Lab: Follow one task request</h3>
             <ol>
               <li>Run <code>npm test</code> in the VS Code terminal so Copilot has current test output.</li>
               <li>Open Copilot Chat in <strong>Ask</strong> mode and submit the prompt below.</li>
               <li>Open every cited file and confirm the referenced function exists.</li>
-              <li>Ask one follow-up: <code>Which protected routes call this authentication flow, and what response is returned when it fails?</code></li>
+              <li>Ask one follow-up: <code>Explain the same flow as four numbered steps for someone new to web APIs.</code></li>
             </ol>
-            <div class="codebox"><button class="copy">Copy</button>Map the authentication flow in this sample application from POST /api/login through access to GET /api/profile. Identify:
-- the HTTP entry points
-- credential lookup and comparison
-- token creation, signing, parsing, and expiration
-- authorization checks for protected routes
-- user persistence
-- tests that prove the flow
+            <div class="codebox"><button class="copy">Copy</button>Trace GET /api/tasks through this sample application.
 
-Cite exact files and function names. Separate facts from inferences. Do not edit files.</div>
-            <div class="callout"><strong>Your map should include:</strong> <code>src/app.js</code> for routes, <code>src/store.js</code> for users, <code>src/auth.js</code> for credentials and tokens, <code>src/config.js</code> for token configuration, and <code>test/auth.test.js</code> for evidence.</div>
+Explain, in order:
+1. where the HTTP request enters
+2. which function asks for the tasks
+3. where the task array is stored
+4. how the JSON response is returned
+5. which test proves the endpoint works
+
+Cite exact files and function names. Use plain language and do not edit files.</div>
+            <div class="callout"><strong>Your map should include only:</strong> <code>src/app.js</code> → <code>src/task-service.js</code> → <code>src/store.js</code>, with <code>test/app.test.js</code> as evidence.</div>
           </div>
           <div class="grid two">
-            <article class="card"><h3>Follow-up prompt</h3><div class="codebox"><button class="copy">Copy</button>Draw a text sequence diagram for a successful login followed by GET /api/tasks. Include the client, app.js, store.js, auth.js, and task-service.js. Then identify two security limitations of this intentionally simple training application.</div></article>
+            <article class="card"><h3>Follow-up prompt</h3><div class="codebox"><button class="copy">Copy</button>Now trace POST /api/tasks. What is different from GET /api/tasks? Show where the title is checked, where the task is created, and where it is stored.</div></article>
             <article class="card"><h3>Great transformations</h3><ul><li>Explain code at beginner or expert depth</li><li>Generate diagrams and sequence descriptions</li><li>Translate between languages or frameworks</li><li>Summarize commits, issues, and pull requests</li><li>Draft docs from implementation evidence</li><li>Find similar patterns already in the repo</li></ul></article>
           </div>
           <div class="checklist"><label class="check-row"><input type="checkbox" data-check="u1"><span>I asked Copilot for an evidence-backed architecture or execution trace.</span></label></div>
@@ -849,7 +841,7 @@ Constraints:
 - Trim leading and trailing whitespace.
 - Require 1–120 characters after trimming.
 - Return the existing JSON error shape with status 400.
-- Do not change authentication or task caching.
+- Do not change task caching.
 
 Done:
 - Valid titles are stored in trimmed form.
@@ -885,7 +877,7 @@ Done:
           </div>
           <div class="card">
             <h3>Lab: Give an agent a bounded mission</h3>
-            <p>The sample app intentionally caches a user's task list incorrectly. The normal suite marks the missing regression test as a TODO so you can experience investigation, reproduction, repair, and validation.</p>
+            <p>The sample app intentionally keeps an old copy of the task list. The normal suite marks the missing regression test as a TODO so you can experience investigation, reproduction, repair, and validation.</p>
             <div class="codebox"><button class="copy">Copy</button>Investigate why GET /api/tasks can return a stale list after POST /api/tasks creates a task.
 
 Start by inspecting the TODO in test/tasks.test.js and trace calls through src/app.js, src/task-service.js, and src/store.js. Replace the TODO with a failing regression test that reads the list, creates a task, then reads the list again.
@@ -896,7 +888,7 @@ After reproducing the failure, propose a short plan. Once I approve it, implemen
 3. evidence the fix works
 4. remaining risk
 
-Do not remove caching, change authentication, add a dependency, or weaken the test.</div>
+Do not remove caching, add a dependency, or weaken the test.</div>
             <div class="callout"><strong>Permission boundary:</strong> Agents may ask before executing commands or accessing resources. Read the requested action and scope; approve only what the task requires.</div>
           </div>
           <div class="grid two">
@@ -966,7 +958,7 @@ Do not claim anything not supported by the diff or checks.</div></article>
 - Keep HTTP routing in src/app.js and domain behavior in focused modules.
 - Preserve the existing JSON error shape.
 - Add focused tests under test/ for changed behavior.
-- Never log secrets, tokens, or full customer payloads.
+- Do not log full request payloads.
 - Run npm test after production-code changes.</div></article>
             <article class="card"><div class="icon">P</div><h3>Prompt files</h3><p>Reusable task recipes for recurring work such as onboarding, migrations, release notes, or incident analysis.</p><div class="codebox"><button class="copy">Copy</button>Analyze the selected failure as an incident:
 1. establish a timeline from evidence
@@ -1022,15 +1014,15 @@ Do not claim anything not supported by the diff or checks.</div></article>
             <span class="pill">30–45 minutes</span>
           </div>
           <div class="card">
-            <h3>Scenario: Add saved searches</h3>
-            <p>Extend the same Task API you have explored and improved. Users want to save a task search, give it a name, rerun it later, and delete it. Saved searches are private to each user.</p>
+            <h3>Scenario: Mark a task complete</h3>
+            <p>Extend the same Task API you have explored and improved. A caller should be able to mark one task as completed using its ID.</p>
             <div class="callout"><strong>Your mission:</strong> Use Copilot to move from this product request to a review-ready change without surrendering human decisions.</div>
           </div>
           <div class="grid two">
-            <article class="card"><h3>Phase 1: Frame the issue</h3><div class="codebox"><button class="copy">Copy</button>Turn this request into an implementation-ready issue. Inspect the repository first. Include current architecture, user stories, acceptance criteria, data and authorization requirements, out-of-scope items, and an incremental test plan. Ask me to resolve any product ambiguity.</div></article>
-            <article class="card"><h3>Phase 2: Plan with evidence</h3><div class="codebox"><button class="copy">Copy</button>Propose the smallest implementation plan that follows existing patterns. Name the files and symbols likely to change, explain the data flow, identify migration and security risks, and list validation commands. Do not edit yet.</div></article>
+            <article class="card"><h3>Phase 1: Frame the issue</h3><div class="codebox"><button class="copy">Copy</button>Turn this request into a small implementation-ready issue: add an endpoint that marks a task complete by ID. Inspect the repository first. Include the desired request, success response, missing-task response, acceptance criteria, non-goals, and tests. Ask me about any ambiguity.</div></article>
+            <article class="card"><h3>Phase 2: Plan with evidence</h3><div class="codebox"><button class="copy">Copy</button>Propose the smallest implementation plan that follows the existing app.js → task-service.js → store.js flow. Name the functions and tests that should change. Do not edit yet.</div></article>
             <article class="card"><h3>Phase 3: Implement</h3><div class="codebox"><button class="copy">Copy</button>Implement the approved plan. Keep changes scoped, add tests with each behavior, and stop for any decision that changes the product contract. Run targeted validation and fix failures caused by the change.</div></article>
-            <article class="card"><h3>Phase 4: Review and publish</h3><div class="codebox"><button class="copy">Copy</button>Review the complete diff against the issue. Look for correctness, authorization gaps, data isolation, error handling, accessibility, performance, and missing tests. Then draft a PR description grounded only in the implementation and validation evidence.</div></article>
+            <article class="card"><h3>Phase 4: Review and publish</h3><div class="codebox"><button class="copy">Copy</button>Review the complete diff against the issue. Check that the correct task is updated, a missing ID returns 404, the existing response shape stays consistent, and tests cover success and failure. Then draft a PR description grounded only in the diff and test results.</div></article>
           </div>
           <div class="card">
             <h3>Capstone scorecard</h3>
@@ -1038,7 +1030,7 @@ Do not claim anything not supported by the diff or checks.</div></article>
               <label class="check-row"><input type="checkbox" data-check="k1"><span>The issue contains testable acceptance criteria and explicit non-goals.</span></label>
               <label class="check-row"><input type="checkbox" data-check="k2"><span>The plan cites repository evidence and isolates product decisions.</span></label>
               <label class="check-row"><input type="checkbox" data-check="k3"><span>The implementation follows existing patterns and remains scoped.</span></label>
-              <label class="check-row"><input type="checkbox" data-check="k4"><span>Tests cover ownership, validation, retrieval, rerun, and deletion.</span></label>
+              <label class="check-row"><input type="checkbox" data-check="k4"><span>Tests cover completing an existing task and requesting a missing task.</span></label>
               <label class="check-row"><input type="checkbox" data-check="k5"><span>The final review found no unresolved high-confidence issue.</span></label>
               <label class="check-row"><input type="checkbox" data-check="k6"><span>The PR explains behavior, design, evidence, risk, and rollout.</span></label>
             </div>
@@ -1072,7 +1064,7 @@ Do not claim anything not supported by the diff or checks.</div></article>
               <tr><td>7. GitHub</td><td>Work issue-to-PR</td><td>Coding agent workflow</td><td>10m</td></tr>
               <tr><td>8. Customize</td><td>Encode team practices</td><td>Instructions + MCP</td><td>10m</td></tr>
               <tr><td>9. Responsible use</td><td>Review and govern safely</td><td>Pre-merge checklist</td><td>10m</td></tr>
-              <tr><td>10. Capstone</td><td>Ship end to end</td><td>Saved-search feature</td><td>30–45m</td></tr>
+              <tr><td>10. Capstone</td><td>Ship end to end</td><td>Complete-task feature</td><td>30–45m</td></tr>
             </table>
           </div>
           <div class="footer-nav"><button class="btn" data-go="welcome">← Welcome</button><button class="btn primary" data-go="setup">Begin setup →</button></div>
@@ -1217,7 +1209,7 @@ Context
 
 Constraints
 - Titles should be trimmed and contain 1–120 characters.
-- Preserve the existing JSON error shape and authentication behavior.
+- Preserve the existing JSON error shape.
 - Do not add dependencies.
 - Do not edit any files yet; return a plan for my review.
 

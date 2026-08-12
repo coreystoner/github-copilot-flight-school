@@ -8,15 +8,14 @@ beforeEach(() => {
   taskService.resetTaskCache();
 });
 
-test("users only receive their own tasks", () => {
-  const tasks = taskService.listTasks("user-1");
+test("the task list contains the starter task", () => {
+  const tasks = taskService.listTasks();
   assert.equal(tasks.length, 1);
-  assert.ok(tasks.every(task => task.userId === "user-1"));
+  assert.equal(tasks[0].title, "Complete GitHub Copilot Flight School");
 });
 
-test("a task can be created for a user", () => {
-  const task = taskService.createTask("user-1", "Practice agent mode");
-  assert.equal(task.userId, "user-1");
+test("a task can be created", () => {
+  const task = taskService.createTask("Practice agent mode");
   assert.equal(task.title, "Practice agent mode");
   assert.equal(task.completed, false);
 });

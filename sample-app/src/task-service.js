@@ -1,26 +1,25 @@
 const crypto = require("node:crypto");
 const store = require("./store");
 
-const taskListCache = new Map();
+let taskListCache;
 
-function listTasks(userId) {
-  if (!taskListCache.has(userId)) {
-    taskListCache.set(userId, store.findTasksByUserId(userId));
+function listTasks() {
+  if (!taskListCache) {
+    taskListCache = [...store.findTasks()];
   }
-  return taskListCache.get(userId);
+  return taskListCache;
 }
 
-function createTask(userId, title) {
+function createTask(title) {
   return store.insertTask({
     id: crypto.randomUUID(),
-    userId,
     title,
     completed: false
   });
 }
 
 function resetTaskCache() {
-  taskListCache.clear();
+  taskListCache = undefined;
 }
 
 module.exports = { createTask, listTasks, resetTaskCache };

@@ -1,6 +1,6 @@
 # Flight School Task API
 
-A small dependency-free Node.js application used throughout GitHub Copilot Flight School.
+A small dependency-free Node.js application used throughout GitHub Copilot Flight School. It intentionally uses an in-memory store and a single task resource so beginners can follow the entire request flow.
 
 ## Run it
 
@@ -11,19 +11,12 @@ npm start
 
 The server listens on `http://localhost:3000`.
 
-Demo account:
-
-- Email: `demo@example.com`
-- Password: `copilot123`
-
 ## API
 
-| Method | Path | Authentication |
+| Method | Path | Purpose |
 | --- | --- | --- |
-| GET | `/health` | No |
-| POST | `/api/login` | No |
-| GET | `/api/profile` | Bearer token |
-| GET | `/api/tasks` | Bearer token |
-| POST | `/api/tasks` | Bearer token |
+| GET | `/health` | Confirm the server is running |
+| GET | `/api/tasks` | List tasks |
+| POST | `/api/tasks` | Create a task |
 
 This application intentionally contains a stale task-list defect for the agent debugging lab. The normal test suite passes and marks the missing regression coverage as a TODO.
