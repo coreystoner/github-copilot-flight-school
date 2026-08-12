@@ -1,5 +1,5 @@
 const http = require("node:http");
-const { authenticateRequest, createToken, hashPassword, safeEqual } = require("./auth");
+const { authenticateRequest, createToken, verifyPassword } = require("./auth");
 const store = require("./store");
 const taskService = require("./task-service");
 
@@ -39,7 +39,7 @@ function createApp() {
         const email = String(body.email || "").trim().toLowerCase();
         const user = store.findUserByEmail(email);
 
-        if (!user || !safeEqual(user.passwordHash, hashPassword(String(body.password || "")))) {
+        if (!user || !verifyPassword(String(body.password || ""), user.passwordHash)) {
           return sendJson(response, 401, { error: "Invalid email or password" });
         }
 

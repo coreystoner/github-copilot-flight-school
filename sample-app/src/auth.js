@@ -2,7 +2,18 @@ const crypto = require("node:crypto");
 const { config } = require("./config");
 
 function hashPassword(password) {
-  return crypto.createHash("sha256").update(password).digest("hex");
+  const salt = crypto.randomBytes(16).toString("hex");
+  const hash = crypto.scryptSync(password, salt, 64).toString("hex");
+  return `${salt}:${hash}`;
+}
+
+function verifyPassword(password, storedHash) {
+  const [salt, expectedHash] = String(storedHash || "").split(":");
+  if (!salt || !expectedHash) {
+    return false;
+  }
+  const actualHash = crypto.scryptSync(password, salt, 64).toString("hex");
+  return safeEqual(actualHash, expectedHash);
 }
 
 function safeEqual(left, right) {
@@ -60,5 +71,6 @@ module.exports = {
   createToken,
   hashPassword,
   safeEqual,
+  verifyPassword,
   verifyToken
 };
