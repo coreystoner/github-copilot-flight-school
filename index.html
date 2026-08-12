@@ -571,8 +571,8 @@
             <h3>What you need</h3>
             <div class="grid three">
               <div><div class="icon">1</div><strong>A GitHub account</strong><p>Use the account that has Copilot access through Copilot Free, an individual plan, or your organization.</p></div>
-              <div><div class="icon">2</div><strong>Visual Studio Code</strong><p>Install or update VS Code so the Copilot experience and commands match this tutorial.</p></div>
-              <div><div class="icon">3</div><strong>A separate lab folder</strong><p>Create an empty folder named <code>copilot-flight-school-labs</code>. You do not need to clone or modify the tutorial repository.</p></div>
+              <div><div class="icon">2</div><strong>VS Code and Git</strong><p>Install or update <a href="https://code.visualstudio.com/" target="_blank" rel="noreferrer">VS Code</a> and <a href="https://git-scm.com/downloads" target="_blank" rel="noreferrer">Git</a>.</p></div>
+              <div><div class="icon">3</div><strong>Node.js 20+</strong><p>Install the current LTS release from <a href="https://nodejs.org/" target="_blank" rel="noreferrer">nodejs.org</a>. The sample app has no external packages.</p></div>
             </div>
           </div>
           <div class="card">
@@ -581,47 +581,48 @@
               <div class="timeline-row"><div class="timeline-time">Step 1</div><div class="timeline-line"></div><div class="timeline-content"><h3>Install or update VS Code</h3><p>Download VS Code from <a href="https://code.visualstudio.com/" target="_blank" rel="noreferrer">code.visualstudio.com</a>, launch it, and install any offered update.</p></div></div>
               <div class="timeline-row"><div class="timeline-time">Step 2</div><div class="timeline-line"></div><div class="timeline-content"><h3>Turn on Copilot</h3><p>Select the Copilot icon in VS Code and choose <strong>Use AI Features</strong>. If your installation uses the Extensions view, search for the official <strong>GitHub Copilot</strong> extension published by GitHub and install it.</p></div></div>
               <div class="timeline-row"><div class="timeline-time">Step 3</div><div class="timeline-line"></div><div class="timeline-content"><h3>Sign in to GitHub</h3><p>Follow the browser prompt, sign in with your Copilot-enabled account, authorize VS Code, and return to the editor. Complete any organization sign-in or policy prompt shown.</p></div></div>
-              <div class="timeline-row"><div class="timeline-time">Step 4</div><div class="timeline-line"></div><div class="timeline-content"><h3>Create and open the lab folder</h3><p>Use the detailed instructions in the next section. When finished, the empty <code>copilot-flight-school-labs</code> folder should be open in VS Code.</p></div></div>
-              <div class="timeline-row"><div class="timeline-time">Step 5</div><div class="timeline-line"></div><div class="timeline-content"><h3>Verify Copilot Chat</h3><p>Open the Copilot Chat view from the Copilot icon. Ask: <code>What can you help me build in this empty folder?</code> A response confirms chat is connected.</p></div></div>
-              <div class="timeline-row"><div class="timeline-time">Step 6</div><div class="timeline-line"></div><div class="timeline-content"><h3>Verify inline suggestions</h3><p>Create <code>hello.js</code>, type <code>// Return a friendly greeting for a given name</code>, press Enter, and pause. Look for gray suggested code. Press <strong>Tab</strong> to accept or <strong>Esc</strong> to dismiss.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 4</div><div class="timeline-line"></div><div class="timeline-content"><h3>Get the sample application</h3><p>Use one of the methods in the next section. The repository now includes a real task API used by every technical lab.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 5</div><div class="timeline-line"></div><div class="timeline-content"><h3>Open <code>sample-app</code></h3><p>In VS Code choose <strong>File → Open Folder…</strong>, select the repository's <code>sample-app</code> folder, and trust it if prompted.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 6</div><div class="timeline-line"></div><div class="timeline-content"><h3>Verify the codebase</h3><p>Open a VS Code terminal and run <code>node --version</code>, then <code>npm test</code>. Expect five passing tests and one TODO.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 7</div><div class="timeline-line"></div><div class="timeline-content"><h3>Verify Copilot Chat</h3><p>Ask: <code>What kind of application is open, and what are its main entry points?</code> A response citing files under <code>src</code> confirms workspace context is working.</p></div></div>
             </div>
           </div>
           <div class="card">
-            <h3>Create and open your lab folder</h3>
-            <p>Keep this tutorial open in your browser and create a separate workspace for the files you build. Do not clone the tutorial repository.</p>
+            <h3>Get the starter code</h3>
+            <p>The repository now contains an actual Node.js application. For the complete GitHub and pull-request labs, fork it first so you can push your changes.</p>
             <div class="tabs">
-              <button class="tab active" data-tab="folder-vscode">Visual Studio Code</button>
-              <button class="tab" data-tab="folder-explorer">File Explorer / Finder</button>
-              <button class="tab" data-tab="folder-terminal">Terminal</button>
+              <button class="tab active" data-tab="starter-fork">Fork + clone</button>
+              <button class="tab" data-tab="starter-vscode">VS Code clone</button>
+              <button class="tab" data-tab="starter-zip">Download ZIP</button>
             </div>
-            <div class="tab-panel active" data-panel="folder-vscode">
+            <div class="tab-panel active" data-panel="starter-fork">
               <ol>
-                <li>In VS Code, select <strong>File → Open Folder…</strong>.</li>
-                <li>Navigate to a location where you keep projects, such as <strong>Documents</strong>.</li>
-                <li>Select <strong>New Folder</strong> and name it <code>copilot-flight-school-labs</code>.</li>
-                <li>Select the new folder, then choose <strong>Select Folder</strong> on Windows or <strong>Open</strong> on macOS.</li>
-                <li>If Workspace Trust appears, confirm that you trust this folder.</li>
+                <li>Open <a href="https://github.com/coreystoner/github-copilot-flight-school" target="_blank" rel="noreferrer">GitHub Copilot Flight School</a> and select <strong>Fork</strong>.</li>
+                <li>Create the fork under your GitHub account, then select <strong>Code</strong> and copy your fork's HTTPS URL.</li>
+                <li>In VS Code press <strong>Ctrl+Shift+P</strong> or <strong>Command+Shift+P</strong>, run <strong>Git: Clone</strong>, and paste your fork URL.</li>
+                <li>Choose where to create the local folder. When cloning finishes, open it.</li>
+                <li>Choose <strong>File → Open Folder…</strong> and open the <code>sample-app</code> subfolder.</li>
               </ol>
-              <div class="callout"><strong>Important:</strong> Select the folder itself, not an individual file. VS Code Explorer should show the folder name with no files beneath it yet.</div>
+              <div class="callout"><strong>Recommended:</strong> A fork gives you your own GitHub repository, so later modules can create branches, push commits, and open pull requests.</div>
             </div>
-            <div class="tab-panel" data-panel="folder-explorer">
+            <div class="tab-panel" data-panel="starter-vscode">
               <ol>
-                <li>Open Windows File Explorer or macOS Finder.</li>
-                <li>Go to a location such as <strong>Documents</strong>.</li>
-                <li>Create a new folder named <code>copilot-flight-school-labs</code>.</li>
-                <li>Open VS Code and select <strong>File → Open Folder…</strong>, then choose that folder.</li>
+                <li>In VS Code press <strong>Ctrl+Shift+P</strong> or <strong>Command+Shift+P</strong>.</li>
+                <li>Run <strong>Git: Clone</strong> and paste the URL below.</li>
+                <li>Choose a parent folder, open the cloned repository, then open its <code>sample-app</code> folder.</li>
               </ol>
+              <div class="codebox"><button class="copy">Copy</button>https://github.com/coreystoner/github-copilot-flight-school.git</div>
+              <p>You can edit and commit locally, but you cannot push to the original repository. Fork it before the GitHub workflow module if you want to publish your work.</p>
             </div>
-            <div class="tab-panel" data-panel="folder-terminal">
+            <div class="tab-panel" data-panel="starter-zip">
               <ol>
-                <li>Open PowerShell, Terminal, or another shell in the parent location where you keep projects.</li>
-                <li>Run the commands below to create the folder and open it in VS Code.</li>
-                <li>If <code>code</code> is not recognized, use <strong>File → Open Folder…</strong> in VS Code.</li>
+                <li>Open <a href="https://github.com/coreystoner/github-copilot-flight-school" target="_blank" rel="noreferrer">the repository</a> and select <strong>Code → Download ZIP</strong>.</li>
+                <li>Extract the ZIP to a location such as Documents.</li>
+                <li>In VS Code choose <strong>File → Open Folder…</strong> and open the extracted <code>sample-app</code> folder.</li>
               </ol>
-              <div class="codebox"><button class="copy">Copy</button>mkdir copilot-flight-school-labs
-code copilot-flight-school-labs</div>
+              <p>This is sufficient for local labs, but it does not include Git history and cannot be used directly for the pull-request lab.</p>
             </div>
-            <p><strong>You are ready when:</strong> VS Code Explorer shows the empty <code>copilot-flight-school-labs</code> folder. The labs will guide you as you add files.</p>
+            <p><strong>You are ready when:</strong> VS Code Explorer shows <code>package.json</code>, <code>src</code>, and <code>test</code>, and <code>npm test</code> completes successfully.</p>
           </div>
           <div class="grid two">
             <article class="card">
@@ -646,9 +647,9 @@ code copilot-flight-school-labs</div>
             </article>
           </div>
           <div class="checklist">
-            <label class="check-row"><input type="checkbox" data-check="s1"><span>I created and opened the separate <code>copilot-flight-school-labs</code> folder in VS Code.</span></label>
-            <label class="check-row"><input type="checkbox" data-check="s2"><span>I received a response in Copilot Chat.</span></label>
-            <label class="check-row"><input type="checkbox" data-check="s3"><span>I saw, accepted, or dismissed an inline suggestion.</span></label>
+            <label class="check-row"><input type="checkbox" data-check="s1"><span>I opened the real <code>sample-app</code> folder in VS Code.</span></label>
+            <label class="check-row"><input type="checkbox" data-check="s2"><span><code>npm test</code> reports five passing tests and one TODO.</span></label>
+            <label class="check-row"><input type="checkbox" data-check="s3"><span>Copilot Chat identified the application and cited workspace files.</span></label>
           </div>
           <div class="footer-nav"><button class="btn" data-go="welcome">← Welcome</button><button class="btn primary" data-go="foundations">Next: Understand Copilot →</button></div>
         </section>
@@ -701,9 +702,9 @@ Alt+[      Previous suggestion</div>
           </div>
           <div class="card">
             <h3>Lab: Generate a small function</h3>
-            <p>Work inside the separate <code>copilot-flight-school-labs</code> folder you opened during setup. Choose one language tab, then follow every step before moving on.</p>
+            <p>Work inside the real <code>sample-app</code> folder. This application uses JavaScript, so create <code>src/active-users.js</code> for this warm-up; the other tabs show how the same technique transfers to other languages.</p>
             <div class="timeline">
-              <div class="timeline-row"><div class="timeline-time">Step 1</div><div class="timeline-line"></div><div class="timeline-content"><h3>Create the file</h3><p>In the VS Code Explorer, select <strong>New File</strong>. Name it <code>active-users.js</code>, <code>active_users.py</code>, or <code>ActiveUsers.cs</code> to match your language.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 1</div><div class="timeline-line"></div><div class="timeline-content"><h3>Create the file</h3><p>In VS Code Explorer, right-click <code>src</code>, select <strong>New File</strong>, and name it <code>active-users.js</code>.</p></div></div>
               <div class="timeline-row"><div class="timeline-time">Step 2</div><div class="timeline-line"></div><div class="timeline-content"><h3>Type—do not paste—the starter</h3><p>Type the two lines shown in your language tab. Typing gives Copilot a chance to react to your intent. After the signature, press Enter and pause for 1–3 seconds.</p></div></div>
               <div class="timeline-row"><div class="timeline-time">Step 3</div><div class="timeline-line"></div><div class="timeline-content"><h3>Inspect the gray suggestion</h3><p>Read the proposed body before accepting it. If no suggestion appears, press Enter once more, confirm Copilot is enabled, or add a sample input as a comment.</p></div></div>
               <div class="timeline-row"><div class="timeline-time">Step 4</div><div class="timeline-line"></div><div class="timeline-content"><h3>Practice control</h3><p>Press <strong>Esc</strong> once to reject a suggestion. Pause for another suggestion, then press <strong>Tab</strong> only if you understand it.</p></div></div>
@@ -775,6 +776,7 @@ IEnumerable&lt;User&gt; GetActiveUsers(IEnumerable&lt;User&gt; users) {</div></d
             <div><div class="eyebrow">Module 4 · Explore and explain</div><h2>Turn an unfamiliar repo into a map</h2><p>Use Copilot to trace architecture, data flow, dependencies, history, and operational behavior.</p></div>
             <span class="pill">10 minutes</span>
           </div>
+          <div class="callout"><strong>Use the actual codebase:</strong> Confirm the <code>sample-app</code> folder is open. Its login route, token code, in-memory store, protected routes, and tests make every question below answerable from evidence.</div>
           <div class="card">
             <h3>Ask in layers</h3>
             <div class="timeline">
@@ -784,15 +786,27 @@ IEnumerable&lt;User&gt; GetActiveUsers(IEnumerable&lt;User&gt; users) {</div></d
               <div class="timeline-row"><div class="timeline-time">Confirm</div><div class="timeline-line"></div><div class="timeline-content"><h3>“Show the evidence for each claim.”</h3><p>Open cited code and verify the explanation before acting on it.</p></div></div>
             </div>
           </div>
-          <div class="grid two">
-            <article class="card"><h3>Useful questions</h3><div class="codebox"><button class="copy">Copy</button>Map the authentication flow in this repository. Identify:
-- entry points
-- token creation and validation
-- authorization checks
-- persistence
-- tests
+          <div class="card">
+            <h3>Lab: Trace a real login request</h3>
+            <ol>
+              <li>Run <code>npm test</code> in the VS Code terminal so Copilot has current test output.</li>
+              <li>Open Copilot Chat in <strong>Ask</strong> mode and submit the prompt below.</li>
+              <li>Open every cited file and confirm the referenced function exists.</li>
+              <li>Ask one follow-up: <code>Which protected routes call this authentication flow, and what response is returned when it fails?</code></li>
+            </ol>
+            <div class="codebox"><button class="copy">Copy</button>Map the authentication flow in this sample application from POST /api/login through access to GET /api/profile. Identify:
+- the HTTP entry points
+- credential lookup and comparison
+- token creation, signing, parsing, and expiration
+- authorization checks for protected routes
+- user persistence
+- tests that prove the flow
 
-Cite the relevant files and symbols. Flag anything you inferred.</div></article>
+Cite exact files and function names. Separate facts from inferences. Do not edit files.</div>
+            <div class="callout"><strong>Your map should include:</strong> <code>src/app.js</code> for routes, <code>src/store.js</code> for users, <code>src/auth.js</code> for credentials and tokens, <code>src/config.js</code> for token configuration, and <code>test/auth.test.js</code> for evidence.</div>
+          </div>
+          <div class="grid two">
+            <article class="card"><h3>Follow-up prompt</h3><div class="codebox"><button class="copy">Copy</button>Draw a text sequence diagram for a successful login followed by GET /api/tasks. Include the client, app.js, store.js, auth.js, and task-service.js. Then identify two security limitations of this intentionally simple training application.</div></article>
             <article class="card"><h3>Great transformations</h3><ul><li>Explain code at beginner or expert depth</li><li>Generate diagrams and sequence descriptions</li><li>Translate between languages or frameworks</li><li>Summarize commits, issues, and pull requests</li><li>Draft docs from implementation evidence</li><li>Find similar patterns already in the repo</li></ul></article>
           </div>
           <div class="checklist"><label class="check-row"><input type="checkbox" data-check="u1"><span>I asked Copilot for an evidence-backed architecture or execution trace.</span></label></div>
@@ -810,22 +824,27 @@ Cite the relevant files and symbols. Flag anything you inferred.</div></article>
             <article class="card"><div class="icon">⌁</div><h3>Debug</h3><p>Reproduce a failure, form a hypothesis, make a minimal fix, and prevent regression.</p></article>
           </div>
           <div class="card">
-            <h3>A safe implementation prompt</h3>
-            <div class="codebox"><button class="copy">Copy</button>Implement rate limiting for the public login endpoint.
+            <h3>Lab: Make a real multi-file change</h3>
+            <p>Switch Copilot Chat to <strong>Edit</strong> or <strong>Agent</strong> mode. This task should update production code and tests while preserving the API's existing shape.</p>
+            <div class="codebox"><button class="copy">Copy</button>Implement task title validation for POST /api/tasks in this sample application.
 
 Context:
-- Reuse the middleware pattern already used for request logging.
-- Configuration belongs in the existing application settings module.
+- The route is in src/app.js.
+- Existing task behavior is covered in test/tasks.test.js.
+- Keep the dependency-free Node.js design.
 
 Constraints:
-- Do not change internal service-to-service authentication.
-- Return the API's standard error envelope.
-- Avoid adding a dependency unless the current stack cannot support this safely.
+- Trim leading and trailing whitespace.
+- Require 1–120 characters after trimming.
+- Return the existing JSON error shape with status 400.
+- Do not change authentication or task caching.
 
 Done:
-- Limit repeated attempts by IP and normalized username.
-- Add focused tests for allowed, blocked, and recovery behavior.
-- Run the smallest relevant test suite and summarize the diff and tradeoffs.</div>
+- Valid titles are stored in trimmed form.
+- Empty and overlong titles are rejected.
+- Add focused tests for all three cases.
+- Run npm test and summarize the exact files changed.</div>
+            <div class="callout"><strong>Review checkpoint:</strong> Confirm Copilot changed <code>src/app.js</code> and <code>test/tasks.test.js</code>, did not add a package, and did not “fix” the separate cache TODO yet.</div>
           </div>
           <div class="callout"><strong>Review the diff, not the confidence.</strong> Check scope, behavior, error handling, security, tests, and unintended deletions. Ask Copilot to explain surprising changes before accepting them.</div>
           <div class="card">
@@ -854,15 +873,18 @@ Done:
           </div>
           <div class="card">
             <h3>Lab: Give an agent a bounded mission</h3>
-            <div class="codebox"><button class="copy">Copy</button>Investigate why the profile API intermittently returns stale data.
+            <p>The sample app intentionally caches a user's task list incorrectly. The normal suite marks the missing regression test as a TODO so you can experience investigation, reproduction, repair, and validation.</p>
+            <div class="codebox"><button class="copy">Copy</button>Investigate why GET /api/tasks can return a stale list after POST /api/tasks creates a task.
 
-First reproduce or identify the most likely path using existing tests and logs. Then propose a short plan. After I approve it, implement the smallest root-cause fix, add a regression test, run targeted validation, and summarize:
+Start by inspecting the TODO in test/tasks.test.js and trace calls through src/app.js, src/task-service.js, and src/store.js. Replace the TODO with a failing regression test that reads the list, creates a task, then reads the list again.
+
+After reproducing the failure, propose a short plan. Once I approve it, implement the smallest root-cause fix, run npm test, and summarize:
 1. root cause
 2. files changed
 3. evidence the fix works
 4. remaining risk
 
-Do not change cache policy globally.</div>
+Do not remove caching, change authentication, add a dependency, or weaken the test.</div>
             <div class="callout"><strong>Permission boundary:</strong> Agents may ask before executing commands or accessing resources. Read the requested action and scope; approve only what the task requires.</div>
           </div>
           <div class="grid two">
@@ -882,6 +904,20 @@ Do not change cache policy globally.</div>
             <article class="card"><div class="icon">#</div><h3>Issues</h3><p>Draft, refine, summarize, label, and turn requirements into implementation-ready acceptance criteria.</p></article>
             <article class="card"><div class="icon">PR</div><h3>Pull requests</h3><p>Summarize changes, explain files, draft descriptions, review code, and help resolve feedback.</p></article>
             <article class="card"><div class="icon">▶</div><h3>Coding agent</h3><p>Assign work from an issue; the agent creates a branch, implements changes, and opens a PR.</p></article>
+          </div>
+          <div class="card">
+            <h3>Lab: Put your real changes on GitHub</h3>
+            <ol>
+              <li>If you cloned the original repository, fork it now and update your Git remote to your fork. If you cloned your fork during setup, continue.</li>
+              <li>Create a branch such as <code>copilot/task-api-improvements</code>.</li>
+              <li>Ask Copilot to summarize your title-validation and cache-fix changes from the Git diff.</li>
+              <li>Commit and push the branch, then open a pull request against your fork's <code>main</code> branch.</li>
+              <li>Use the review and summary prompts below against the actual pull request.</li>
+            </ol>
+            <div class="codebox"><button class="copy">Copy</button>git switch -c copilot/task-api-improvements
+git add src test
+git commit -m "Improve task validation and cache consistency"
+git push -u origin copilot/task-api-improvements</div>
           </div>
           <div class="card">
             <h3>A complete collaboration flow</h3>
@@ -914,11 +950,12 @@ Do not claim anything not supported by the diff or checks.</div></article>
           </div>
           <div class="grid two">
             <article class="card"><div class="icon">I</div><h3>Custom instructions</h3><p>Persistent guidance for coding conventions, architecture, testing, documentation, and review behavior.</p><div class="codebox"><button class="copy">Copy</button># Repository instructions
-- Use existing domain services; routes must stay thin.
-- Return errors with the shared ProblemDetails helper.
-- Add focused tests beside the changed module.
+- Keep the sample app dependency-free and compatible with Node.js 20+.
+- Keep HTTP routing in src/app.js and domain behavior in focused modules.
+- Preserve the existing JSON error shape.
+- Add focused tests under test/ for changed behavior.
 - Never log secrets, tokens, or full customer payloads.
-- Prefer the smallest targeted validation command.</div></article>
+- Run npm test after production-code changes.</div></article>
             <article class="card"><div class="icon">P</div><h3>Prompt files</h3><p>Reusable task recipes for recurring work such as onboarding, migrations, release notes, or incident analysis.</p><div class="codebox"><button class="copy">Copy</button>Analyze the selected failure as an incident:
 1. establish a timeline from evidence
 2. distinguish facts from hypotheses
@@ -974,7 +1011,7 @@ Do not claim anything not supported by the diff or checks.</div></article>
           </div>
           <div class="card">
             <h3>Scenario: Add saved searches</h3>
-            <p>Users of a task application want to save a search, give it a name, rerun it later, and delete it. Saved searches are private to each user.</p>
+            <p>Extend the same Task API you have explored and improved. Users want to save a task search, give it a name, rerun it later, and delete it. Saved searches are private to each user.</p>
             <div class="callout"><strong>Your mission:</strong> Use Copilot to move from this product request to a review-ready change without surrendering human decisions.</div>
           </div>
           <div class="grid two">

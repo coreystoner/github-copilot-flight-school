@@ -1,0 +1,13 @@
+{
+  "name": "copilot-flight-school-task-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependency-free Node.js sample application for GitHub Copilot Flight School",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
