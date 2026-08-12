@@ -531,13 +531,13 @@
               <h1>Build with an AI teammate.</h1>
               <p class="lede">A practical, progressive tutorial that starts with a single suggestion and ends with a complete, reviewable GitHub workflow.</p>
               <div class="hero-actions">
-                <button class="btn primary" data-go="foundations">Begin with the basics →</button>
+                <button class="btn primary" data-go="setup">Set up GitHub Copilot →</button>
                 <button class="btn" data-go="curriculum">View the full curriculum</button>
               </div>
             </div>
             <aside class="hero-side">
               <h2>What you’ll experience</h2>
-              <div class="stat"><span>Interactive modules</span><strong>10</strong></div>
+              <div class="stat"><span>Interactive modules</span><strong>11</strong></div>
               <div class="stat"><span>Hands-on labs</span><strong>8</strong></div>
               <div class="stat"><span>Prompt patterns</span><strong>12+</strong></div>
               <div class="stat"><span>Capstone workflow</span><strong>1</strong></div>
@@ -553,12 +553,67 @@
             <h3>Choose your route</h3>
             <table>
               <tr><th>If you are…</th><th>Focus on</th><th>Suggested route</th></tr>
-              <tr><td>New to coding</td><td>Understanding and confidence</td><td>Modules 1 → 5, then 10</td></tr>
-              <tr><td>Working developer</td><td>Flow and code quality</td><td>Modules 2 → 8, then 10</td></tr>
-              <tr><td>Team lead</td><td>Review, governance, scale</td><td>Modules 1, 6 → 10</td></tr>
+              <tr><td>New to coding</td><td>Setup, understanding, and confidence</td><td>Setup → Modules 1–5 → Capstone</td></tr>
+              <tr><td>Working developer</td><td>Flow and code quality</td><td>Setup check → Modules 2–8 → Capstone</td></tr>
+              <tr><td>Team lead</td><td>Review, governance, scale</td><td>Setup check → Modules 1 and 6–10</td></tr>
             </table>
           </div>
-          <div class="footer-nav"><span></span><button class="btn primary" data-go="foundations">Next: Understand Copilot →</button></div>
+          <div class="footer-nav"><span></span><button class="btn primary" data-go="setup">Next: Set up Copilot →</button></div>
+        </section>
+
+        <section class="module" data-module="setup">
+          <div class="module-header">
+            <div><div class="eyebrow">Setup · Before the first lab</div><h2>Get GitHub Copilot ready</h2><p>Install a supported editor, sign in with a Copilot-enabled GitHub account, and verify both inline suggestions and chat.</p></div>
+            <span class="pill">10–15 minutes</span>
+          </div>
+          <div class="callout"><strong>Recommended workshop environment:</strong> Use Visual Studio Code for the labs. The concepts also apply to Visual Studio, JetBrains IDEs, GitHub.com, and GitHub Copilot CLI, but button names and shortcuts may differ.</div>
+          <div class="card">
+            <h3>What you need</h3>
+            <div class="grid three">
+              <div><div class="icon">1</div><strong>A GitHub account</strong><p>Use the account that has Copilot access through Copilot Free, an individual plan, or your organization.</p></div>
+              <div><div class="icon">2</div><strong>Visual Studio Code</strong><p>Install or update VS Code so the Copilot experience and commands match this tutorial.</p></div>
+              <div><div class="icon">3</div><strong>A practice folder</strong><p>Create an empty folder named <code>copilot-flight-school</code>. No existing project is required.</p></div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Step-by-step: Visual Studio Code</h3>
+            <div class="timeline">
+              <div class="timeline-row"><div class="timeline-time">Step 1</div><div class="timeline-line"></div><div class="timeline-content"><h3>Install or update VS Code</h3><p>Download VS Code from <a href="https://code.visualstudio.com/" target="_blank" rel="noreferrer">code.visualstudio.com</a>, launch it, and install any offered update.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 2</div><div class="timeline-line"></div><div class="timeline-content"><h3>Turn on Copilot</h3><p>Select the Copilot icon in VS Code and choose <strong>Use AI Features</strong>. If your installation uses the Extensions view, search for the official <strong>GitHub Copilot</strong> extension published by GitHub and install it.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 3</div><div class="timeline-line"></div><div class="timeline-content"><h3>Sign in to GitHub</h3><p>Follow the browser prompt, sign in with your Copilot-enabled account, authorize VS Code, and return to the editor. Complete any organization sign-in or policy prompt shown.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 4</div><div class="timeline-line"></div><div class="timeline-content"><h3>Open the practice folder</h3><p>In VS Code, choose <strong>File → Open Folder…</strong>, create or select <code>copilot-flight-school</code>, and trust the folder if prompted.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 5</div><div class="timeline-line"></div><div class="timeline-content"><h3>Verify Copilot Chat</h3><p>Open the Copilot Chat view from the Copilot icon. Ask: <code>What can you help me do in this empty folder?</code> A response confirms chat is connected.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 6</div><div class="timeline-line"></div><div class="timeline-content"><h3>Verify inline suggestions</h3><p>Create <code>hello.js</code>, type <code>// Return a friendly greeting for a given name</code>, press Enter, and pause. Look for gray suggested code. Press <strong>Tab</strong> to accept or <strong>Esc</strong> to dismiss.</p></div></div>
+            </div>
+          </div>
+          <div class="grid two">
+            <article class="card">
+              <h3>Using another editor?</h3>
+              <ul>
+                <li><strong>Visual Studio:</strong> Use the Copilot badge or Visual Studio Installer to install/enable GitHub Copilot, then sign in.</li>
+                <li><strong>JetBrains:</strong> Open Settings → Plugins → Marketplace, install the official GitHub Copilot plugin, restart if requested, and sign in.</li>
+                <li><strong>GitHub.com:</strong> Sign in and open the Copilot menu to use chat and GitHub workflows.</li>
+              </ul>
+              <p><a href="https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-extension" target="_blank" rel="noreferrer">Official installation instructions →</a></p>
+            </article>
+            <article class="card">
+              <h3>If it does not work</h3>
+              <ul>
+                <li>Confirm VS Code is signed in to the intended GitHub account.</li>
+                <li>Open the Copilot menu and confirm suggestions are enabled.</li>
+                <li>Check that your account or organization grants Copilot access.</li>
+                <li>Reload the VS Code window after installing or signing in.</li>
+                <li>Check network, proxy, and organization policy restrictions.</li>
+              </ul>
+              <p><a href="https://docs.github.com/en/copilot/troubleshooting-github-copilot" target="_blank" rel="noreferrer">Official troubleshooting guide →</a></p>
+            </article>
+          </div>
+          <div class="checklist">
+            <label class="check-row"><input type="checkbox" data-check="s1"><span>I opened the <code>copilot-flight-school</code> practice folder in my editor.</span></label>
+            <label class="check-row"><input type="checkbox" data-check="s2"><span>I received a response in Copilot Chat.</span></label>
+            <label class="check-row"><input type="checkbox" data-check="s3"><span>I saw, accepted, or dismissed an inline suggestion.</span></label>
+          </div>
+          <div class="footer-nav"><button class="btn" data-go="welcome">← Welcome</button><button class="btn primary" data-go="foundations">Next: Understand Copilot →</button></div>
         </section>
 
         <section class="module" data-module="foundations">
@@ -585,7 +640,7 @@
           <div class="checklist">
             <label class="check-row"><input type="checkbox" data-check="f1"><span>I can explain the difference between suggestions, chat, edits, and agents.<small>Use the least autonomous mode that comfortably solves the task.</small></span></label>
           </div>
-          <div class="footer-nav"><button class="btn" data-go="welcome">← Welcome</button><button class="btn primary" data-go="inline">Next: Inline coding →</button></div>
+          <div class="footer-nav"><button class="btn" data-go="setup">← Setup</button><button class="btn primary" data-go="inline">Next: Inline coding →</button></div>
         </section>
 
         <section class="module" data-module="inline">
@@ -609,7 +664,14 @@ Alt+[      Previous suggestion</div>
           </div>
           <div class="card">
             <h3>Lab: Generate a small function</h3>
-            <p>Create a new file and type only the comment and signature below. Let Copilot propose the body.</p>
+            <p>Work inside the <code>copilot-flight-school</code> folder you opened during setup. Choose one language tab, then follow every step before moving on.</p>
+            <div class="timeline">
+              <div class="timeline-row"><div class="timeline-time">Step 1</div><div class="timeline-line"></div><div class="timeline-content"><h3>Create the file</h3><p>In the VS Code Explorer, select <strong>New File</strong>. Name it <code>active-users.js</code>, <code>active_users.py</code>, or <code>ActiveUsers.cs</code> to match your language.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 2</div><div class="timeline-line"></div><div class="timeline-content"><h3>Type—do not paste—the starter</h3><p>Type the two lines shown in your language tab. Typing gives Copilot a chance to react to your intent. After the signature, press Enter and pause for 1–3 seconds.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 3</div><div class="timeline-line"></div><div class="timeline-content"><h3>Inspect the gray suggestion</h3><p>Read the proposed body before accepting it. If no suggestion appears, press Enter once more, confirm Copilot is enabled, or add a sample input as a comment.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 4</div><div class="timeline-line"></div><div class="timeline-content"><h3>Practice control</h3><p>Press <strong>Esc</strong> once to reject a suggestion. Pause for another suggestion, then press <strong>Tab</strong> only if you understand it.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 5</div><div class="timeline-line"></div><div class="timeline-content"><h3>Ask Chat to review</h3><p>Select the generated function, open Copilot Chat, and ask: <code>Review this function. What assumptions did it make about uniqueness, missing names, and sort order?</code></p></div></div>
+            </div>
             <div class="tabs">
               <button class="tab active" data-tab="js">JavaScript</button>
               <button class="tab" data-tab="python">Python</button>
@@ -621,7 +683,7 @@ function getActiveUsers(users) {</div></div>
 def get_active_users(users):</div></div>
             <div class="tab-panel" data-panel="csharp"><div class="codebox"><button class="copy">Copy</button>// Return unique active users, sorted by last name
 IEnumerable&lt;User&gt; GetActiveUsers(IEnumerable&lt;User&gt; users) {</div></div>
-            <div class="callout"><strong>Review checkpoint:</strong> What defines uniqueness? Is sorting case-sensitive? What happens with missing names? Suggestions accelerate typing; they do not resolve unstated requirements.</div>
+            <div class="callout"><strong>Expected result:</strong> You should have one saved source file containing a generated function, plus a Copilot Chat response that identifies unstated assumptions. The exact implementation may differ—that variation is part of the lesson.</div>
           </div>
           <div class="checklist">
             <label class="check-row"><input type="checkbox" data-check="i1"><span>I generated a function from intent and reviewed its assumptions.</span></label>
@@ -914,6 +976,7 @@ Do not claim anything not supported by the diff or checks.</div></article>
           <div class="card">
             <table>
               <tr><th>Module</th><th>Outcome</th><th>Demo</th><th>Time</th></tr>
+              <tr><td>Setup</td><td>Install, sign in, and verify Copilot</td><td>Chat + inline smoke test</td><td>10–15m</td></tr>
               <tr><td>1. Foundations</td><td>Choose the right surface</td><td>Autonomy ladder</td><td>10m</td></tr>
               <tr><td>2. Inline</td><td>Guide and review suggestions</td><td>Generate a small function</td><td>10m</td></tr>
               <tr><td>3. Chat</td><td>Write grounded prompts</td><td>Prompt workshop</td><td>15m</td></tr>
@@ -926,7 +989,7 @@ Do not claim anything not supported by the diff or checks.</div></article>
               <tr><td>10. Capstone</td><td>Ship end to end</td><td>Saved-search feature</td><td>30–45m</td></tr>
             </table>
           </div>
-          <div class="footer-nav"><button class="btn" data-go="welcome">← Welcome</button><button class="btn primary" data-go="foundations">Begin module 1 →</button></div>
+          <div class="footer-nav"><button class="btn" data-go="welcome">← Welcome</button><button class="btn primary" data-go="setup">Begin setup →</button></div>
         </section>
       </div>
     </main>
@@ -935,6 +998,7 @@ Do not claim anything not supported by the diff or checks.</div></article>
   <script>
     const modules = [
       { id: "welcome", title: "Welcome", num: "00" },
+      { id: "setup", title: "Setup", num: "SET" },
       { id: "foundations", title: "Foundations", num: "01" },
       { id: "inline", title: "Inline coding", num: "02" },
       { id: "chat", title: "Chat & prompting", num: "03" },
@@ -947,7 +1011,7 @@ Do not claim anything not supported by the diff or checks.</div></article>
       { id: "capstone", title: "Capstone", num: "10" }
     ];
     const checksByModule = {
-      foundations: ["f1"], inline: ["i1", "i2"], chat: ["c1"], understand: ["u1"],
+      setup: ["s1", "s2", "s3"], foundations: ["f1"], inline: ["i1", "i2"], chat: ["c1"], understand: ["u1"],
       edit: ["e1", "e2"], agents: ["a1"], github: ["g1"], customize: ["x1", "x2"],
       responsible: ["r1", "r2", "r3", "r4", "r5", "r6"],
       capstone: ["k1", "k2", "k3", "k4", "k5", "k6"]
