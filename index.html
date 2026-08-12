@@ -742,16 +742,28 @@ IEnumerable&lt;User&gt; GetActiveUsers(IEnumerable&lt;User&gt; users) {</div></d
             <article class="card"><div class="icon">R</div><h3>Constraints</h3><p>What must remain unchanged? Which patterns, libraries, or limits apply?</p></article>
             <article class="card"><div class="icon">D</div><h3>Done</h3><p>What tests, behaviors, output shape, or acceptance criteria prove success?</p></article>
           </div>
+          <div class="callout"><strong>How to use this page:</strong> This browser page gives you instructions and prepares prompts. When a lab says <strong>Run in Copilot</strong>, copy the finished prompt, switch to VS Code with <code>sample-app</code> open, paste it into Copilot Chat, and submit it there.</div>
+          <div class="card">
+            <h3>Lab: Improve a prompt, then run it in Copilot</h3>
+            <ol>
+              <li>Below, start with the deliberately vague request about task validation.</li>
+              <li>Select <strong>Improve this prompt</strong>. This button only demonstrates the Goal–Context–Constraints–Done pattern; it does not contact Copilot.</li>
+              <li>Copy the suggested prompt from the right side.</li>
+              <li>Switch to VS Code, confirm the <code>sample-app</code> folder is open, and open Copilot Chat in <strong>Ask</strong> mode.</li>
+              <li>Paste and submit the prompt. Copilot should inspect the actual application and return an evidence-backed plan without editing files.</li>
+              <li>Verify that its answer cites <code>src/app.js</code> and <code>test/tasks.test.js</code>.</li>
+            </ol>
+          </div>
           <div class="lab">
             <div class="lab-pane">
-              <label for="promptInput">Prompt workshop</label>
-              <textarea id="promptInput">Add validation to the signup form.</textarea>
+              <label for="promptInput">1. Vague request</label>
+              <textarea id="promptInput">Add better validation when creating tasks.</textarea>
               <div class="score" id="promptScore"></div>
               <button class="btn primary" id="improvePrompt">Improve this prompt</button>
             </div>
             <div class="lab-pane">
-              <label>Suggested prompt</label>
-              <div class="lab-output" id="promptOutput">Select “Improve this prompt” to add context, constraints, and a definition of done.</div>
+              <label>2. Copy this result into VS Code Copilot Chat</label>
+              <div class="codebox"><button class="copy">Copy</button><div class="lab-output" id="promptOutput">Select “Improve this prompt” to add context, constraints, and a definition of done.</div></div>
             </div>
           </div>
           <div class="card">
@@ -766,7 +778,7 @@ IEnumerable&lt;User&gt; GetActiveUsers(IEnumerable&lt;User&gt; users) {</div></d
             </table>
           </div>
           <div class="checklist">
-            <label class="check-row"><input type="checkbox" data-check="c1"><span>I rewrote a vague request with Goal, Context, Constraints, and Done.</span></label>
+            <label class="check-row"><input type="checkbox" data-check="c1"><span>I improved the vague request, ran the result in VS Code Copilot Chat, and checked its file references.</span></label>
           </div>
           <div class="footer-nav"><button class="btn" data-go="inline">← Inline coding</button><button class="btn primary" data-go="understand">Next: Understand a codebase →</button></div>
         </section>
@@ -1195,22 +1207,24 @@ Do not claim anything not supported by the diff or checks.</div></article>
       const input = document.getElementById("promptInput").value.trim();
       document.getElementById("promptOutput").textContent =
 `Goal
-Add accessible client- and server-side validation to the signup form so users can correct errors before account creation.
+Produce an implementation plan for validating titles submitted to POST /api/tasks.
 
 Context
-Inspect the existing signup UI, request schema, API error envelope, and form tests. Reuse existing form controls and validation helpers.
+- Inspect the open sample application.
+- The route is in src/app.js.
+- Existing task behavior is tested in test/tasks.test.js.
+- The application uses dependency-free Node.js.
 
 Constraints
-- Preserve the current visual design and API contract.
-- Validate email format, password policy, and required fields.
-- Never reveal whether an email already belongs to an account.
-- Keep validation messages accessible and associated with their fields.
+- Titles should be trimmed and contain 1–120 characters.
+- Preserve the existing JSON error shape and authentication behavior.
+- Do not add dependencies.
+- Do not edit any files yet; return a plan for my review.
 
 Done
-- Invalid submissions are blocked with actionable field-level messages.
-- Server validation remains authoritative and maps safely to the form.
-- Add focused tests for valid, invalid, duplicate-email, and keyboard/screen-reader behavior.
-- Run the smallest relevant checks and summarize the change.
+- Cite the exact files and functions that should change.
+- Describe tests for valid, empty, whitespace-only, and overlong titles.
+- Identify any ambiguity or tradeoff I should decide before implementation.
 
 Original request: ${input}`;
       document.getElementById("promptScore").innerHTML = ["Goal ✓", "Context ✓", "Constraints ✓", "Done ✓"].map(x => `<span>${x}</span>`).join("");
