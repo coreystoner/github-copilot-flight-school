@@ -572,7 +572,7 @@
             <div class="grid three">
               <div><div class="icon">1</div><strong>A GitHub account</strong><p>Use the account that has Copilot access through Copilot Free, an individual plan, or your organization.</p></div>
               <div><div class="icon">2</div><strong>Visual Studio Code</strong><p>Install or update VS Code so the Copilot experience and commands match this tutorial.</p></div>
-              <div><div class="icon">3</div><strong>A practice folder</strong><p>Create an empty folder named <code>copilot-flight-school</code>. No existing project is required.</p></div>
+              <div><div class="icon">3</div><strong>A local copy of this repo</strong><p>Clone <code>github-copilot-flight-school</code> using VS Code, the terminal, or GitHub Desktop in the section below.</p></div>
             </div>
           </div>
           <div class="card">
@@ -581,10 +581,48 @@
               <div class="timeline-row"><div class="timeline-time">Step 1</div><div class="timeline-line"></div><div class="timeline-content"><h3>Install or update VS Code</h3><p>Download VS Code from <a href="https://code.visualstudio.com/" target="_blank" rel="noreferrer">code.visualstudio.com</a>, launch it, and install any offered update.</p></div></div>
               <div class="timeline-row"><div class="timeline-time">Step 2</div><div class="timeline-line"></div><div class="timeline-content"><h3>Turn on Copilot</h3><p>Select the Copilot icon in VS Code and choose <strong>Use AI Features</strong>. If your installation uses the Extensions view, search for the official <strong>GitHub Copilot</strong> extension published by GitHub and install it.</p></div></div>
               <div class="timeline-row"><div class="timeline-time">Step 3</div><div class="timeline-line"></div><div class="timeline-content"><h3>Sign in to GitHub</h3><p>Follow the browser prompt, sign in with your Copilot-enabled account, authorize VS Code, and return to the editor. Complete any organization sign-in or policy prompt shown.</p></div></div>
-              <div class="timeline-row"><div class="timeline-time">Step 4</div><div class="timeline-line"></div><div class="timeline-content"><h3>Open the practice folder</h3><p>In VS Code, choose <strong>File → Open Folder…</strong>, create or select <code>copilot-flight-school</code>, and trust the folder if prompted.</p></div></div>
-              <div class="timeline-row"><div class="timeline-time">Step 5</div><div class="timeline-line"></div><div class="timeline-content"><h3>Verify Copilot Chat</h3><p>Open the Copilot Chat view from the Copilot icon. Ask: <code>What can you help me do in this empty folder?</code> A response confirms chat is connected.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 4</div><div class="timeline-line"></div><div class="timeline-content"><h3>Clone and open the tutorial repository</h3><p>Use one of the three methods in the next section. When finished, the <code>github-copilot-flight-school</code> folder should be open in VS Code.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Step 5</div><div class="timeline-line"></div><div class="timeline-content"><h3>Verify Copilot Chat</h3><p>Open the Copilot Chat view from the Copilot icon. Ask: <code>What files are in this repository, and what is it for?</code> A grounded response confirms chat can see the open workspace.</p></div></div>
               <div class="timeline-row"><div class="timeline-time">Step 6</div><div class="timeline-line"></div><div class="timeline-content"><h3>Verify inline suggestions</h3><p>Create <code>hello.js</code>, type <code>// Return a friendly greeting for a given name</code>, press Enter, and pause. Look for gray suggested code. Press <strong>Tab</strong> to accept or <strong>Esc</strong> to dismiss.</p></div></div>
             </div>
+          </div>
+          <div class="card">
+            <h3>Clone and open this repository</h3>
+            <p>Cloning makes a local working copy that you can safely edit during the labs. Choose one method; you do not need to complete all three.</p>
+            <div class="tabs">
+              <button class="tab active" data-tab="clone-vscode">Visual Studio Code</button>
+              <button class="tab" data-tab="clone-terminal">Terminal</button>
+              <button class="tab" data-tab="clone-desktop">GitHub Desktop</button>
+            </div>
+            <div class="tab-panel active" data-panel="clone-vscode">
+              <ol>
+                <li>Copy the repository URL below.</li>
+                <li>In VS Code, open the Command Palette with <strong>Ctrl+Shift+P</strong> on Windows/Linux or <strong>Command+Shift+P</strong> on macOS.</li>
+                <li>Run <strong>Git: Clone</strong>, paste the URL, and press Enter.</li>
+                <li>Choose a parent folder such as <strong>Documents</strong>. VS Code creates the repository folder inside it.</li>
+                <li>When cloning finishes, select <strong>Open</strong>. Trust the repository if prompted.</li>
+              </ol>
+              <div class="codebox"><button class="copy">Copy</button>https://github.com/coreystoner/github-copilot-flight-school.git</div>
+              <div class="callout"><strong>If “Git: Clone” is missing:</strong> Install Git from <a href="https://git-scm.com/downloads" target="_blank" rel="noreferrer">git-scm.com</a>, restart VS Code, and try again.</div>
+            </div>
+            <div class="tab-panel" data-panel="clone-terminal">
+              <ol>
+                <li>Open PowerShell, Terminal, or a shell in the parent folder where you keep projects.</li>
+                <li>Run the two commands below. The first downloads the repository; the second opens it in VS Code.</li>
+                <li>If <code>code</code> is not recognized, open VS Code and use <strong>File → Open Folder…</strong> instead.</li>
+              </ol>
+              <div class="codebox"><button class="copy">Copy</button>git clone https://github.com/coreystoner/github-copilot-flight-school.git
+code github-copilot-flight-school</div>
+            </div>
+            <div class="tab-panel" data-panel="clone-desktop">
+              <ol>
+                <li>Open <a href="https://github.com/coreystoner/github-copilot-flight-school" target="_blank" rel="noreferrer">the repository on GitHub</a>.</li>
+                <li>Select <strong>Code → Open with GitHub Desktop</strong>.</li>
+                <li>Choose a local path and select <strong>Clone</strong>.</li>
+                <li>In GitHub Desktop, select <strong>Open in Visual Studio Code</strong>.</li>
+              </ol>
+            </div>
+            <p><strong>You are ready when:</strong> VS Code Explorer shows <code>README.md</code> and <code>index.html</code> under the <code>github-copilot-flight-school</code> folder.</p>
           </div>
           <div class="grid two">
             <article class="card">
@@ -609,7 +647,7 @@
             </article>
           </div>
           <div class="checklist">
-            <label class="check-row"><input type="checkbox" data-check="s1"><span>I opened the <code>copilot-flight-school</code> practice folder in my editor.</span></label>
+            <label class="check-row"><input type="checkbox" data-check="s1"><span>I cloned the repository and opened <code>github-copilot-flight-school</code> in VS Code.</span></label>
             <label class="check-row"><input type="checkbox" data-check="s2"><span>I received a response in Copilot Chat.</span></label>
             <label class="check-row"><input type="checkbox" data-check="s3"><span>I saw, accepted, or dismissed an inline suggestion.</span></label>
           </div>
@@ -664,7 +702,7 @@ Alt+[      Previous suggestion</div>
           </div>
           <div class="card">
             <h3>Lab: Generate a small function</h3>
-            <p>Work inside the <code>copilot-flight-school</code> folder you opened during setup. Choose one language tab, then follow every step before moving on.</p>
+            <p>Work inside the cloned <code>github-copilot-flight-school</code> folder you opened during setup. Choose one language tab, then follow every step before moving on.</p>
             <div class="timeline">
               <div class="timeline-row"><div class="timeline-time">Step 1</div><div class="timeline-line"></div><div class="timeline-content"><h3>Create the file</h3><p>In the VS Code Explorer, select <strong>New File</strong>. Name it <code>active-users.js</code>, <code>active_users.py</code>, or <code>ActiveUsers.cs</code> to match your language.</p></div></div>
               <div class="timeline-row"><div class="timeline-time">Step 2</div><div class="timeline-line"></div><div class="timeline-content"><h3>Type—do not paste—the starter</h3><p>Type the two lines shown in your language tab. Typing gives Copilot a chance to react to your intent. After the signature, press Enter and pause for 1–3 seconds.</p></div></div>
