@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub Copilot: From First Prompt to Agentic Workflow</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme =
+        param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+      --cp-card-shadow: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+      --cp-card-shadow: 0 0 2px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.38);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cp-bg);
+      color: var(--cp-text);
+      font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+    }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--cp-link); }
+    code, pre, kbd {
+      font-family: Consolas, "Courier New", Courier, monospace;
+    }
+    .shell {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      border-right: 1px solid var(--cp-border);
+      background: var(--cp-bg-elevated);
+      padding: 24px 16px;
+    }
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+      padding: 0 8px;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--cp-accent);
+      color: var(--cp-accent-fg);
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .brand strong { display: block; }
+    .brand small { color: var(--cp-text-muted); }
+    .progress-card {
+      background: var(--cp-surface);
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--cp-card-shadow);
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--cp-text-muted);
+      margin-bottom: 8px;
+    }
+    .progress-track {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 10px;
+      background: var(--cp-surface-soft);
+      border: 1px solid var(--cp-border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: var(--cp-accent);
+      transition: width .25s ease;
+    }
+    .search {
+      width: 100%;
+      border: 1px solid var(--cp-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--cp-surface);
+      color: var(--cp-text);
+      margin-bottom: 12px;
+    }
+    .nav-label {
+      margin: 16px 8px 8px;
+      color: var(--cp-text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .nav-list { display: grid; gap: 4px; }
+    .nav-item {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      text-align: left;
+      color: var(--cp-text);
+      background: transparent;
+    }
+    .nav-item:hover { background: var(--cp-accent-soft); }
+    .nav-item.active {
+      background: var(--cp-accent-soft);
+      color: var(--cp-accent);
+      font-weight: 700;
+    }
+    .nav-num {
+      font-size: 12px;
+      color: var(--cp-text-muted);
+    }
+    .nav-check { color: var(--cp-success); visibility: hidden; }
+    .nav-item.done .nav-check { visibility: visible; }
+    .main { min-width: 0; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 32px;
+      background: var(--cp-overlay);
+      border-bottom: 1px solid var(--cp-border);
+      backdrop-filter: blur(12px);
+    }
+    .topbar-title { font-size: 14px; color: var(--cp-text-muted); }
+    .topbar-actions { display: flex; gap: 8px; }
+    .btn {
+      border: 1px solid var(--cp-border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      background: var(--cp-surface);
+      color: var(--cp-text);
+      font-weight: 600;
+    }
+    .btn:hover { border-color: var(--cp-border-strong); }
+    .btn.primary {
+      background: var(--cp-accent);
+      border-color: var(--cp-accent);
+      color: var(--cp-accent-fg);
+    }
+    .btn.primary:hover { background: var(--cp-accent-hover); }
+    .btn.ghost { background: transparent; }
+    .content {
+      width: min(1080px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 48px 0 88px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 32px;
+    }
+    .hero-main, .hero-side {
+      border: 1px solid var(--cp-border);
+      background: var(--cp-surface);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--cp-card-shadow);
+    }
+    .eyebrow {
+      color: var(--cp-accent);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 12px 0 16px;
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1.02;
+      letter-spacing: -.04em;
+    }
+    .lede {
+      max-width: 720px;
+      font-size: 19px;
+      color: var(--cp-text-muted);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .hero-side h2 { margin-top: 0; }
+    .stat {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--cp-border);
+    }
+    .stat:last-child { border-bottom: 0; }
+    .stat span { color: var(--cp-text-muted); }
+    .stat strong { color: var(--cp-accent); }
+    .module { display: none; }
+    .module.active { display: block; animation: enter .25s ease; }
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+    .module-header h2 {
+      margin: 4px 0 8px;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -.03em;
+    }
+    .module-header p { margin: 0; color: var(--cp-text-muted); max-width: 760px; }
+    .pill {
+      white-space: nowrap;
+      border: 1px solid var(--cp-border);
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: var(--cp-text-muted);
+      background: var(--cp-surface);
+      font-size: 12px;
+    }
+    .grid { display: grid; gap: 16px; }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card {
+      border: 1px solid var(--cp-border);
+      background: var(--cp-surface);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--cp-card-shadow);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { color: var(--cp-text-muted); margin: 0 0 12px; }
+    .card ul { padding-left: 20px; margin-bottom: 0; }
+    .icon {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      color: var(--cp-accent);
+      background: var(--cp-accent-soft);
+      font-weight: 800;
+    }
+    .callout {
+      border-left: 4px solid var(--cp-accent);
+      background: var(--cp-accent-soft);
+      padding: 16px 18px;
+      border-radius: 0 10px 10px 0;
+      margin: 18px 0;
+    }
+    .callout strong { color: var(--cp-accent); }
+    .codebox {
+      position: relative;
+      background: var(--cp-bg-elevated);
+      border: 1px solid var(--cp-border);
+      border-radius: 10px;
+      padding: 18px;
+      overflow: auto;
+      color: var(--cp-text);
+      white-space: pre-wrap;
+      margin: 12px 0;
+    }
+    .copy {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      border: 1px solid var(--cp-border);
+      background: var(--cp-surface);
+      color: var(--cp-text);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12px;
+    }
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--cp-border);
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .tab {
+      border: 0;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--cp-text-muted);
+      padding: 10px 12px;
+      white-space: nowrap;
+    }
+    .tab.active {
+      border-color: var(--cp-accent);
+      color: var(--cp-accent);
+      font-weight: 700;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .lab {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--cp-border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--cp-surface);
+      box-shadow: var(--cp-card-shadow);
+      margin: 20px 0;
+    }
+    .lab-pane { padding: 22px; min-height: 310px; }
+    .lab-pane + .lab-pane { border-left: 1px solid var(--cp-border); background: var(--cp-bg-elevated); }
+    .lab label { font-size: 13px; font-weight: 700; display: block; margin-bottom: 8px; }
+    .lab textarea {
+      width: 100%;
+      min-height: 170px;
+      resize: vertical;
+      border: 1px solid var(--cp-border);
+      border-radius: 10px;
+      background: var(--cp-surface);
+      color: var(--cp-text);
+      padding: 14px;
+      font-family: Consolas, "Courier New", Courier, monospace;
+    }
+    .lab-output {
+      white-space: pre-wrap;
+      color: var(--cp-text-muted);
+      font-family: Consolas, "Courier New", Courier, monospace;
+      font-size: 14px;
+    }
+    .score {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .score span {
+      border: 1px solid var(--cp-border);
+      border-radius: 999px;
+      padding: 5px 8px;
+      color: var(--cp-text-muted);
+      font-size: 12px;
+    }
+    .checklist { display: grid; gap: 10px; margin: 18px 0; }
+    .check-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid var(--cp-border);
+      background: var(--cp-surface);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .check-row input { margin-top: 4px; accent-color: var(--cp-accent); }
+    .check-row small { display: block; color: var(--cp-text-muted); }
+    .timeline { display: grid; gap: 0; }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 72px 20px 1fr;
+      gap: 12px;
+      min-height: 92px;
+    }
+    .timeline-time { color: var(--cp-text-muted); font-size: 13px; padding-top: 2px; }
+    .timeline-line { position: relative; border-left: 2px solid var(--cp-border); }
+    .timeline-line::before {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      left: -7px;
+      top: 4px;
+      background: var(--cp-accent);
+      border-radius: 50%;
+    }
+    .timeline-row:last-child .timeline-line { border-color: transparent; }
+    .timeline-content h3 { margin: 0 0 4px; }
+    .timeline-content p { margin: 0; color: var(--cp-text-muted); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px; border-bottom: 1px solid var(--cp-border); text-align: left; vertical-align: top; }
+    th { color: var(--cp-text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--cp-border);
+      background: var(--cp-surface);
+      color: var(--cp-text);
+      border-radius: 10px;
+      padding: 12px;
+      margin: 6px 0;
+    }
+    .quiz-option:hover { border-color: var(--cp-accent); }
+    .quiz-feedback { min-height: 28px; margin-top: 10px; font-weight: 700; }
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--cp-border);
+    }
+    .mobile-menu { display: none; }
+    .hidden-by-search { display: none; }
+    @media (max-width: 900px) {
+      .shell { display: block; }
+      .sidebar {
+        position: fixed;
+        z-index: 20;
+        width: min(320px, 88vw);
+        transform: translateX(-105%);
+        transition: transform .2s ease;
+        box-shadow: var(--cp-shadow);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-menu { display: inline-block; }
+      .hero, .grid.two, .grid.three, .lab { grid-template-columns: 1fr; }
+      .lab-pane + .lab-pane { border-left: 0; border-top: 1px solid var(--cp-border); }
+      .topbar { padding: 12px 16px; }
+      .content { width: min(100% - 32px, 1080px); padding-top: 28px; }
+      .hero-main, .hero-side { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">Co</div>
+        <div><strong>Copilot Flight School</strong><small>Interactive tutorial</small></div>
+      </div>
+      <div class="progress-card">
+        <div class="progress-label"><span>Your progress</span><strong id="progressText">0%</strong></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <input class="search" id="search" placeholder="Search modules..." aria-label="Search modules">
+      <div class="nav-label">Learning path</div>
+      <nav class="nav-list" id="navList"></nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:10px">
+          <button class="btn ghost mobile-menu" id="menuButton" aria-label="Open navigation">☰</button>
+          <div class="topbar-title" id="topbarTitle">Welcome · Mixed audience · 90–120 minutes</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn" id="resetButton">Reset</button>
+          <button class="btn primary" id="nextTop">Start learning →</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="module active" data-module="welcome">
+          <div class="hero">
+            <div class="hero-main">
+              <div class="eyebrow">From autocomplete to autonomous agents</div>
+              <h1>Build with an AI teammate.</h1>
+              <p class="lede">A practical, progressive tutorial that starts with a single suggestion and ends with a complete, reviewable GitHub workflow.</p>
+              <div class="hero-actions">
+                <button class="btn primary" data-go="foundations">Begin with the basics →</button>
+                <button class="btn" data-go="curriculum">View the full curriculum</button>
+              </div>
+            </div>
+            <aside class="hero-side">
+              <h2>What you’ll experience</h2>
+              <div class="stat"><span>Interactive modules</span><strong>10</strong></div>
+              <div class="stat"><span>Hands-on labs</span><strong>8</strong></div>
+              <div class="stat"><span>Prompt patterns</span><strong>12+</strong></div>
+              <div class="stat"><span>Capstone workflow</span><strong>1</strong></div>
+            </aside>
+          </div>
+          <div class="grid three">
+            <article class="card"><div class="icon">1</div><h3>Start small</h3><p>Use inline suggestions and ask focused questions without changing how you already work.</p></article>
+            <article class="card"><div class="icon">2</div><h3>Build confidence</h3><p>Give Copilot context, review diffs, run tests, and iterate with explicit constraints.</p></article>
+            <article class="card"><div class="icon">3</div><h3>Scale up</h3><p>Delegate issues, review pull requests, customize agents, and automate repeatable work.</p></article>
+          </div>
+          <div class="callout"><strong>The core habit:</strong> Treat Copilot like a capable teammate. Share the goal, relevant context, constraints, and definition of done—then verify the result.</div>
+          <div class="card">
+            <h3>Choose your route</h3>
+            <table>
+              <tr><th>If you are…</th><th>Focus on</th><th>Suggested route</th></tr>
+              <tr><td>New to coding</td><td>Understanding and confidence</td><td>Modules 1 → 5, then 10</td></tr>
+              <tr><td>Working developer</td><td>Flow and code quality</td><td>Modules 2 → 8, then 10</td></tr>
+              <tr><td>Team lead</td><td>Review, governance, scale</td><td>Modules 1, 6 → 10</td></tr>
+            </table>
+          </div>
+          <div class="footer-nav"><span></span><button class="btn primary" data-go="foundations">Next: Understand Copilot →</button></div>
+        </section>
+
+        <section class="module" data-module="foundations">
+          <div class="module-header">
+            <div><div class="eyebrow">Module 1 · Foundations</div><h2>One Copilot, many surfaces</h2><p>Understand where Copilot appears and choose the smallest tool that can complete the job.</p></div>
+            <span class="pill">10 minutes</span>
+          </div>
+          <div class="grid three">
+            <article class="card"><div class="icon">⌨</div><h3>Inline suggestions</h3><p>Complete the line or function while you type. Best for staying in flow.</p><strong>Think: “finish this.”</strong></article>
+            <article class="card"><div class="icon">💬</div><h3>Copilot Chat</h3><p>Explain, design, debug, transform, or answer questions with workspace context.</p><strong>Think: “work through this with me.”</strong></article>
+            <article class="card"><div class="icon">⚙</div><h3>Agents</h3><p>Plan and execute multi-step tasks that touch files, tools, tests, and GitHub.</p><strong>Think: “own this outcome.”</strong></article>
+          </div>
+          <div class="callout"><strong>Capability depends on your plan and environment.</strong> Features can vary across VS Code, Visual Studio, JetBrains IDEs, GitHub.com, GitHub Mobile, and GitHub Copilot CLI.</div>
+          <div class="card">
+            <h3>The autonomy ladder</h3>
+            <div class="timeline">
+              <div class="timeline-row"><div class="timeline-time">Level 1</div><div class="timeline-line"></div><div class="timeline-content"><h3>Suggest</h3><p>Copilot offers code; you accept, reject, or edit it.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Level 2</div><div class="timeline-line"></div><div class="timeline-content"><h3>Discuss</h3><p>Chat grounds an answer in selected files, symbols, terminal output, or the repository.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Level 3</div><div class="timeline-line"></div><div class="timeline-content"><h3>Edit</h3><p>Copilot proposes coordinated changes across one or more files for your review.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Level 4</div><div class="timeline-line"></div><div class="timeline-content"><h3>Agent</h3><p>Copilot discovers context, edits files, invokes tools, responds to failures, and validates the outcome.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Level 5</div><div class="timeline-line"></div><div class="timeline-content"><h3>Delegate</h3><p>A coding agent works from a GitHub issue and opens a pull request for human review.</p></div></div>
+            </div>
+          </div>
+          <div class="checklist">
+            <label class="check-row"><input type="checkbox" data-check="f1"><span>I can explain the difference between suggestions, chat, edits, and agents.<small>Use the least autonomous mode that comfortably solves the task.</small></span></label>
+          </div>
+          <div class="footer-nav"><button class="btn" data-go="welcome">← Welcome</button><button class="btn primary" data-go="inline">Next: Inline coding →</button></div>
+        </section>
+
+        <section class="module" data-module="inline">
+          <div class="module-header">
+            <div><div class="eyebrow">Module 2 · First win</div><h2>Code at the speed of intent</h2><p>Guide inline completions with names, types, nearby examples, and short comments.</p></div>
+            <span class="pill">10 minutes</span>
+          </div>
+          <div class="grid two">
+            <article class="card">
+              <h3>High-signal context</h3>
+              <ul><li>Descriptive function and variable names</li><li>Types and method signatures</li><li>A short intent comment</li><li>Nearby tests and conventions</li><li>Small, coherent files</li></ul>
+            </article>
+            <article class="card">
+              <h3>Keyboard loop</h3>
+              <p>Type intent → pause → inspect suggestion → accept only what you understand → continue.</p>
+              <div class="codebox"><button class="copy">Copy</button>Tab        Accept suggestion
+Esc        Dismiss suggestion
+Alt+]      Next suggestion
+Alt+[      Previous suggestion</div>
+            </article>
+          </div>
+          <div class="card">
+            <h3>Lab: Generate a small function</h3>
+            <p>Create a new file and type only the comment and signature below. Let Copilot propose the body.</p>
+            <div class="tabs">
+              <button class="tab active" data-tab="js">JavaScript</button>
+              <button class="tab" data-tab="python">Python</button>
+              <button class="tab" data-tab="csharp">C#</button>
+            </div>
+            <div class="tab-panel active" data-panel="js"><div class="codebox"><button class="copy">Copy</button>// Return unique active users, sorted by last name
+function getActiveUsers(users) {</div></div>
+            <div class="tab-panel" data-panel="python"><div class="codebox"><button class="copy">Copy</button># Return unique active users, sorted by last name
+def get_active_users(users):</div></div>
+            <div class="tab-panel" data-panel="csharp"><div class="codebox"><button class="copy">Copy</button>// Return unique active users, sorted by last name
+IEnumerable&lt;User&gt; GetActiveUsers(IEnumerable&lt;User&gt; users) {</div></div>
+            <div class="callout"><strong>Review checkpoint:</strong> What defines uniqueness? Is sorting case-sensitive? What happens with missing names? Suggestions accelerate typing; they do not resolve unstated requirements.</div>
+          </div>
+          <div class="checklist">
+            <label class="check-row"><input type="checkbox" data-check="i1"><span>I generated a function from intent and reviewed its assumptions.</span></label>
+            <label class="check-row"><input type="checkbox" data-check="i2"><span>I cycled through or rejected a suggestion instead of accepting blindly.</span></label>
+          </div>
+          <div class="footer-nav"><button class="btn" data-go="foundations">← Foundations</button><button class="btn primary" data-go="chat">Next: Chat and prompting →</button></div>
+        </section>
+
+        <section class="module" data-module="chat">
+          <div class="module-header">
+            <div><div class="eyebrow">Module 3 · Copilot Chat</div><h2>Ask better, build better</h2><p>Turn vague requests into grounded instructions using the Goal–Context–Constraints–Done pattern.</p></div>
+            <span class="pill">15 minutes</span>
+          </div>
+          <div class="grid four"></div>
+          <div class="grid two">
+            <article class="card"><div class="icon">G</div><h3>Goal</h3><p>What outcome do you need, and for whom?</p></article>
+            <article class="card"><div class="icon">C</div><h3>Context</h3><p>Which files, symbols, errors, examples, or architectural facts matter?</p></article>
+            <article class="card"><div class="icon">R</div><h3>Constraints</h3><p>What must remain unchanged? Which patterns, libraries, or limits apply?</p></article>
+            <article class="card"><div class="icon">D</div><h3>Done</h3><p>What tests, behaviors, output shape, or acceptance criteria prove success?</p></article>
+          </div>
+          <div class="lab">
+            <div class="lab-pane">
+              <label for="promptInput">Prompt workshop</label>
+              <textarea id="promptInput">Add validation to the signup form.</textarea>
+              <div class="score" id="promptScore"></div>
+              <button class="btn primary" id="improvePrompt">Improve this prompt</button>
+            </div>
+            <div class="lab-pane">
+              <label>Suggested prompt</label>
+              <div class="lab-output" id="promptOutput">Select “Improve this prompt” to add context, constraints, and a definition of done.</div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Context techniques</h3>
+            <table>
+              <tr><th>Technique</th><th>Use it when</th><th>Example</th></tr>
+              <tr><td>Selection</td><td>The question concerns a specific block</td><td>“Explain the selected race condition.”</td></tr>
+              <tr><td>File or symbol reference</td><td>Known code contains the answer</td><td>“Follow the pattern in UserService.”</td></tr>
+              <tr><td>Repository context</td><td>The task crosses the codebase</td><td>“Where is authorization enforced?”</td></tr>
+              <tr><td>Terminal output</td><td>A command failed</td><td>“Diagnose this test failure; do not change production behavior.”</td></tr>
+              <tr><td>Image or screenshot</td><td>UI or visual state matters</td><td>“Recreate this layout using our existing components.”</td></tr>
+            </table>
+          </div>
+          <div class="checklist">
+            <label class="check-row"><input type="checkbox" data-check="c1"><span>I rewrote a vague request with Goal, Context, Constraints, and Done.</span></label>
+          </div>
+          <div class="footer-nav"><button class="btn" data-go="inline">← Inline coding</button><button class="btn primary" data-go="understand">Next: Understand a codebase →</button></div>
+        </section>
+
+        <section class="module" data-module="understand">
+          <div class="module-header">
+            <div><div class="eyebrow">Module 4 · Explore and explain</div><h2>Turn an unfamiliar repo into a map</h2><p>Use Copilot to trace architecture, data flow, dependencies, history, and operational behavior.</p></div>
+            <span class="pill">10 minutes</span>
+          </div>
+          <div class="card">
+            <h3>Ask in layers</h3>
+            <div class="timeline">
+              <div class="timeline-row"><div class="timeline-time">Orient</div><div class="timeline-line"></div><div class="timeline-content"><h3>“Give me the 60-second architecture tour.”</h3><p>Identify entry points, boundaries, storage, external services, and test strategy.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Trace</div><div class="timeline-line"></div><div class="timeline-content"><h3>“Trace a request from route to database.”</h3><p>Ask for exact files and symbols, not only a conceptual summary.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Challenge</div><div class="timeline-line"></div><div class="timeline-content"><h3>“Where can this fail or violate an invariant?”</h3><p>Surface edge cases, concurrency, security boundaries, and error paths.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Confirm</div><div class="timeline-line"></div><div class="timeline-content"><h3>“Show the evidence for each claim.”</h3><p>Open cited code and verify the explanation before acting on it.</p></div></div>
+            </div>
+          </div>
+          <div class="grid two">
+            <article class="card"><h3>Useful questions</h3><div class="codebox"><button class="copy">Copy</button>Map the authentication flow in this repository. Identify:
+- entry points
+- token creation and validation
+- authorization checks
+- persistence
+- tests
+
+Cite the relevant files and symbols. Flag anything you inferred.</div></article>
+            <article class="card"><h3>Great transformations</h3><ul><li>Explain code at beginner or expert depth</li><li>Generate diagrams and sequence descriptions</li><li>Translate between languages or frameworks</li><li>Summarize commits, issues, and pull requests</li><li>Draft docs from implementation evidence</li><li>Find similar patterns already in the repo</li></ul></article>
+          </div>
+          <div class="checklist"><label class="check-row"><input type="checkbox" data-check="u1"><span>I asked Copilot for an evidence-backed architecture or execution trace.</span></label></div>
+          <div class="footer-nav"><button class="btn" data-go="chat">← Chat</button><button class="btn primary" data-go="edit">Next: Edit and refactor →</button></div>
+        </section>
+
+        <section class="module" data-module="edit">
+          <div class="module-header">
+            <div><div class="eyebrow">Module 5 · Multi-file editing</div><h2>Move from answer to change set</h2><p>Ask Copilot to implement, refactor, test, document, and validate coherent changes across files.</p></div>
+            <span class="pill">15 minutes</span>
+          </div>
+          <div class="grid three">
+            <article class="card"><div class="icon">↔</div><h3>Refactor</h3><p>Extract helpers, remove duplication, modernize APIs, or improve boundaries while preserving behavior.</p></article>
+            <article class="card"><div class="icon">✓</div><h3>Test</h3><p>Generate focused unit, integration, and edge-case tests based on existing conventions.</p></article>
+            <article class="card"><div class="icon">⌁</div><h3>Debug</h3><p>Reproduce a failure, form a hypothesis, make a minimal fix, and prevent regression.</p></article>
+          </div>
+          <div class="card">
+            <h3>A safe implementation prompt</h3>
+            <div class="codebox"><button class="copy">Copy</button>Implement rate limiting for the public login endpoint.
+
+Context:
+- Reuse the middleware pattern already used for request logging.
+- Configuration belongs in the existing application settings module.
+
+Constraints:
+- Do not change internal service-to-service authentication.
+- Return the API's standard error envelope.
+- Avoid adding a dependency unless the current stack cannot support this safely.
+
+Done:
+- Limit repeated attempts by IP and normalized username.
+- Add focused tests for allowed, blocked, and recovery behavior.
+- Run the smallest relevant test suite and summarize the diff and tradeoffs.</div>
+          </div>
+          <div class="callout"><strong>Review the diff, not the confidence.</strong> Check scope, behavior, error handling, security, tests, and unintended deletions. Ask Copilot to explain surprising changes before accepting them.</div>
+          <div class="card">
+            <h3>The implementation loop</h3>
+            <table>
+              <tr><th>Step</th><th>Your role</th><th>Copilot’s role</th></tr>
+              <tr><td>1. Frame</td><td>Define behavior and constraints</td><td>Clarify ambiguity and inspect context</td></tr>
+              <tr><td>2. Plan</td><td>Approve scope and tradeoffs</td><td>Propose files, tests, and sequence</td></tr>
+              <tr><td>3. Implement</td><td>Stay available for decisions</td><td>Edit files and use tools</td></tr>
+              <tr><td>4. Validate</td><td>Inspect meaningful behavior</td><td>Run checks and respond to failures</td></tr>
+              <tr><td>5. Review</td><td>Own the final decision</td><td>Summarize diff, risks, and evidence</td></tr>
+            </table>
+          </div>
+          <div class="checklist"><label class="check-row"><input type="checkbox" data-check="e1"><span>I asked for a scoped code change with explicit behavior and validation.</span></label><label class="check-row"><input type="checkbox" data-check="e2"><span>I reviewed the resulting diff and asked about a non-obvious decision.</span></label></div>
+          <div class="footer-nav"><button class="btn" data-go="understand">← Understand</button><button class="btn primary" data-go="agents">Next: Agent mode →</button></div>
+        </section>
+
+        <section class="module" data-module="agents">
+          <div class="module-header">
+            <div><div class="eyebrow">Module 6 · Agent mode and CLI</div><h2>Delegate outcomes, not keystrokes</h2><p>Let Copilot discover files, invoke tools, edit code, recover from failures, and validate a complete task.</p></div>
+            <span class="pill">15 minutes</span>
+          </div>
+          <div class="grid two">
+            <article class="card"><h3>IDE agent mode</h3><p>Best when you want to observe and steer implementation inside the editor.</p><ul><li>Searches the workspace</li><li>Edits multiple files</li><li>Runs terminal commands</li><li>Uses tools and MCP servers</li><li>Iterates on build or test failures</li></ul></article>
+            <article class="card"><h3>GitHub Copilot CLI</h3><p>Best when the terminal is the natural control surface for the task.</p><ul><li>Explains and suggests commands</li><li>Works with local repositories</li><li>Uses agentic workflows and tools</li><li>Supports custom instructions and agents</li><li>Connects development and GitHub tasks</li></ul></article>
+          </div>
+          <div class="card">
+            <h3>Lab: Give an agent a bounded mission</h3>
+            <div class="codebox"><button class="copy">Copy</button>Investigate why the profile API intermittently returns stale data.
+
+First reproduce or identify the most likely path using existing tests and logs. Then propose a short plan. After I approve it, implement the smallest root-cause fix, add a regression test, run targeted validation, and summarize:
+1. root cause
+2. files changed
+3. evidence the fix works
+4. remaining risk
+
+Do not change cache policy globally.</div>
+            <div class="callout"><strong>Permission boundary:</strong> Agents may ask before executing commands or accessing resources. Read the requested action and scope; approve only what the task requires.</div>
+          </div>
+          <div class="grid two">
+            <article class="card"><h3>Use agents when</h3><ul><li>The task crosses files or tools</li><li>Discovery is part of the work</li><li>Validation can guide iteration</li><li>The outcome is clear but steps are not</li></ul></article>
+            <article class="card"><h3>Stay interactive when</h3><ul><li>You are making a product decision</li><li>The task is tiny or highly sensitive</li><li>Requirements are still changing</li><li>You cannot define safe boundaries</li></ul></article>
+          </div>
+          <div class="checklist"><label class="check-row"><input type="checkbox" data-check="a1"><span>I can write an agent task with boundaries, checkpoints, and proof of completion.</span></label></div>
+          <div class="footer-nav"><button class="btn" data-go="edit">← Edit</button><button class="btn primary" data-go="github">Next: GitHub workflow →</button></div>
+        </section>
+
+        <section class="module" data-module="github">
+          <div class="module-header">
+            <div><div class="eyebrow">Module 7 · GitHub.com</div><h2>From issue to pull request</h2><p>Use Copilot across planning, implementation, review, documentation, and collaboration.</p></div>
+            <span class="pill">10 minutes</span>
+          </div>
+          <div class="grid three">
+            <article class="card"><div class="icon">#</div><h3>Issues</h3><p>Draft, refine, summarize, label, and turn requirements into implementation-ready acceptance criteria.</p></article>
+            <article class="card"><div class="icon">PR</div><h3>Pull requests</h3><p>Summarize changes, explain files, draft descriptions, review code, and help resolve feedback.</p></article>
+            <article class="card"><div class="icon">▶</div><h3>Coding agent</h3><p>Assign work from an issue; the agent creates a branch, implements changes, and opens a PR.</p></article>
+          </div>
+          <div class="card">
+            <h3>A complete collaboration flow</h3>
+            <div class="timeline">
+              <div class="timeline-row"><div class="timeline-time">Issue</div><div class="timeline-line"></div><div class="timeline-content"><h3>Make the problem implementation-ready</h3><p>Capture user impact, current behavior, desired behavior, constraints, and acceptance criteria.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Assign</div><div class="timeline-line"></div><div class="timeline-content"><h3>Delegate to a coding agent</h3><p>Let the agent work asynchronously in a GitHub Actions-powered environment.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">PR</div><div class="timeline-line"></div><div class="timeline-content"><h3>Review the proposed solution</h3><p>Inspect code, checks, agent notes, and any limitations. Request changes as you would from a teammate.</p></div></div>
+              <div class="timeline-row"><div class="timeline-time">Merge</div><div class="timeline-line"></div><div class="timeline-content"><h3>Keep human accountability</h3><p>Humans own architectural decisions, security posture, product intent, and merge approval.</p></div></div>
+            </div>
+          </div>
+          <div class="grid two">
+            <article class="card"><h3>PR review prompt</h3><div class="codebox"><button class="copy">Copy</button>Review this pull request against the linked issue. Focus on high-confidence correctness, security, data integrity, concurrency, and missing tests. Ignore style unless it hides a bug. Cite exact lines and explain the user impact.</div></article>
+            <article class="card"><h3>PR summary prompt</h3><div class="codebox"><button class="copy">Copy</button>Draft a reviewer-friendly PR description with:
+- problem and user impact
+- solution and key design choices
+- testing evidence
+- rollout or migration notes
+- risks and follow-up work
+
+Do not claim anything not supported by the diff or checks.</div></article>
+          </div>
+          <div class="checklist"><label class="check-row"><input type="checkbox" data-check="g1"><span>I can describe the issue → coding agent → PR → review workflow.</span></label></div>
+          <div class="footer-nav"><button class="btn" data-go="agents">← Agents</button><button class="btn primary" data-go="customize">Next: Customize Copilot →</button></div>
+        </section>
+
+        <section class="module" data-module="customize">
+          <div class="module-header">
+            <div><div class="eyebrow">Module 8 · Customization</div><h2>Teach Copilot how your team works</h2><p>Turn tribal knowledge and repeatable workflows into durable context and specialized tools.</p></div>
+            <span class="pill">10 minutes</span>
+          </div>
+          <div class="grid two">
+            <article class="card"><div class="icon">I</div><h3>Custom instructions</h3><p>Persistent guidance for coding conventions, architecture, testing, documentation, and review behavior.</p><div class="codebox"><button class="copy">Copy</button># Repository instructions
+- Use existing domain services; routes must stay thin.
+- Return errors with the shared ProblemDetails helper.
+- Add focused tests beside the changed module.
+- Never log secrets, tokens, or full customer payloads.
+- Prefer the smallest targeted validation command.</div></article>
+            <article class="card"><div class="icon">P</div><h3>Prompt files</h3><p>Reusable task recipes for recurring work such as onboarding, migrations, release notes, or incident analysis.</p><div class="codebox"><button class="copy">Copy</button>Analyze the selected failure as an incident:
+1. establish a timeline from evidence
+2. distinguish facts from hypotheses
+3. identify root and contributing causes
+4. propose corrective and preventive actions
+5. draft a blameless summary</div></article>
+            <article class="card"><div class="icon">A</div><h3>Custom agents</h3><p>Specialized personas with targeted instructions, tools, and model choices—for example, planner, tester, migrator, or documentation agent.</p></article>
+            <article class="card"><div class="icon">M</div><h3>MCP integrations</h3><p>Model Context Protocol connects Copilot to approved tools and data sources such as docs, issue trackers, cloud resources, and internal systems.</p></article>
+            <article class="card"><div class="icon">S</div><h3>Skills and extensions</h3><p>Package domain workflows and UI experiences so Copilot can execute consistent, tool-backed processes.</p></article>
+            <article class="card"><div class="icon">K</div><h3>Knowledge and spaces</h3><p>Ground answers in curated documents, repositories, and organizational knowledge for better discovery and collaboration.</p></article>
+          </div>
+          <div class="callout"><strong>Customization order:</strong> Start with instructions. Add prompt files for repeatable tasks. Introduce agents and tools only when the workflow genuinely needs specialized behavior or external data.</div>
+          <div class="checklist"><label class="check-row"><input type="checkbox" data-check="x1"><span>I identified one team convention that belongs in custom instructions.</span></label><label class="check-row"><input type="checkbox" data-check="x2"><span>I identified one repeatable workflow that could become a prompt, skill, or custom agent.</span></label></div>
+          <div class="footer-nav"><button class="btn" data-go="github">← GitHub</button><button class="btn primary" data-go="responsible">Next: Responsible use →</button></div>
+        </section>
+
+        <section class="module" data-module="responsible">
+          <div class="module-header">
+            <div><div class="eyebrow">Module 9 · Trust and governance</div><h2>Fast is useful. Verified is shippable.</h2><p>Apply human judgment to security, privacy, quality, licensing, and organizational policy.</p></div>
+            <span class="pill">10 minutes</span>
+          </div>
+          <div class="grid three">
+            <article class="card"><div class="icon">🔒</div><h3>Protect data</h3><p>Do not paste secrets or restricted information. Use approved enterprise controls and data boundaries.</p></article>
+            <article class="card"><div class="icon">◎</div><h3>Verify output</h3><p>Review code, run tests, validate sources, inspect commands, and challenge assumptions.</p></article>
+            <article class="card"><div class="icon">⚖</div><h3>Keep accountability</h3><p>Copilot assists; people remain responsible for design, safety, compliance, and deployed behavior.</p></article>
+          </div>
+          <div class="card">
+            <h3>Pre-merge review</h3>
+            <div class="checklist">
+              <label class="check-row"><input type="checkbox" data-check="r1"><span><strong>Intent:</strong> The change solves the actual requirement, not a plausible proxy.</span></label>
+              <label class="check-row"><input type="checkbox" data-check="r2"><span><strong>Scope:</strong> No unrelated behavior or files changed.</span></label>
+              <label class="check-row"><input type="checkbox" data-check="r3"><span><strong>Security:</strong> Inputs, authorization, secrets, dependencies, and failure paths are safe.</span></label>
+              <label class="check-row"><input type="checkbox" data-check="r4"><span><strong>Quality:</strong> Types, errors, naming, maintainability, and performance meet team standards.</span></label>
+              <label class="check-row"><input type="checkbox" data-check="r5"><span><strong>Evidence:</strong> Tests and checks prove the changed behavior, including important edge cases.</span></label>
+              <label class="check-row"><input type="checkbox" data-check="r6"><span><strong>Provenance:</strong> Suggested code and dependencies comply with organizational and licensing policies.</span></label>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Knowledge check</h3>
+            <p>A Copilot agent proposes a broad dependency upgrade while fixing a small bug. What is the best next step?</p>
+            <button class="quiz-option" data-correct="false">Accept it because all tests pass.</button>
+            <button class="quiz-option" data-correct="true">Ask why it is required; prefer the smallest change and review dependency risk.</button>
+            <button class="quiz-option" data-correct="false">Reject all agent-generated dependency changes automatically.</button>
+            <div class="quiz-feedback" id="quizFeedback"></div>
+          </div>
+          <div class="footer-nav"><button class="btn" data-go="customize">← Customize</button><button class="btn primary" data-go="capstone">Next: Capstone →</button></div>
+        </section>
+
+        <section class="module" data-module="capstone">
+          <div class="module-header">
+            <div><div class="eyebrow">Module 10 · Capstone</div><h2>Ship one feature, end to end</h2><p>Combine issue refinement, repository exploration, agentic implementation, tests, review, and a pull request.</p></div>
+            <span class="pill">30–45 minutes</span>
+          </div>
+          <div class="card">
+            <h3>Scenario: Add saved searches</h3>
+            <p>Users of a task application want to save a search, give it a name, rerun it later, and delete it. Saved searches are private to each user.</p>
+            <div class="callout"><strong>Your mission:</strong> Use Copilot to move from this product request to a review-ready change without surrendering human decisions.</div>
+          </div>
+          <div class="grid two">
+            <article class="card"><h3>Phase 1: Frame the issue</h3><div class="codebox"><button class="copy">Copy</button>Turn this request into an implementation-ready issue. Inspect the repository first. Include current architecture, user stories, acceptance criteria, data and authorization requirements, out-of-scope items, and an incremental test plan. Ask me to resolve any product ambiguity.</div></article>
+            <article class="card"><h3>Phase 2: Plan with evidence</h3><div class="codebox"><button class="copy">Copy</button>Propose the smallest implementation plan that follows existing patterns. Name the files and symbols likely to change, explain the data flow, identify migration and security risks, and list validation commands. Do not edit yet.</div></article>
+            <article class="card"><h3>Phase 3: Implement</h3><div class="codebox"><button class="copy">Copy</button>Implement the approved plan. Keep changes scoped, add tests with each behavior, and stop for any decision that changes the product contract. Run targeted validation and fix failures caused by the change.</div></article>
+            <article class="card"><h3>Phase 4: Review and publish</h3><div class="codebox"><button class="copy">Copy</button>Review the complete diff against the issue. Look for correctness, authorization gaps, data isolation, error handling, accessibility, performance, and missing tests. Then draft a PR description grounded only in the implementation and validation evidence.</div></article>
+          </div>
+          <div class="card">
+            <h3>Capstone scorecard</h3>
+            <div class="checklist">
+              <label class="check-row"><input type="checkbox" data-check="k1"><span>The issue contains testable acceptance criteria and explicit non-goals.</span></label>
+              <label class="check-row"><input type="checkbox" data-check="k2"><span>The plan cites repository evidence and isolates product decisions.</span></label>
+              <label class="check-row"><input type="checkbox" data-check="k3"><span>The implementation follows existing patterns and remains scoped.</span></label>
+              <label class="check-row"><input type="checkbox" data-check="k4"><span>Tests cover ownership, validation, retrieval, rerun, and deletion.</span></label>
+              <label class="check-row"><input type="checkbox" data-check="k5"><span>The final review found no unresolved high-confidence issue.</span></label>
+              <label class="check-row"><input type="checkbox" data-check="k6"><span>The PR explains behavior, design, evidence, risk, and rollout.</span></label>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Your next 30 days</h3>
+            <table>
+              <tr><th>Week</th><th>Practice</th><th>Measure</th></tr>
+              <tr><td>1</td><td>Inline suggestions + explain unfamiliar code</td><td>Time to understand and complete small tasks</td></tr>
+              <tr><td>2</td><td>Prompt with Goal–Context–Constraints–Done</td><td>Number of clarification loops and rework</td></tr>
+              <tr><td>3</td><td>Agentic feature or bug fix with tests</td><td>Review findings, test quality, lead time</td></tr>
+              <tr><td>4</td><td>Add repository instructions and one reusable workflow</td><td>Consistency across repeated tasks</td></tr>
+            </table>
+          </div>
+          <div class="callout"><strong>Graduation standard:</strong> You can choose the right Copilot surface, provide useful context, bound autonomous work, verify results, and keep human accountability from idea through merge.</div>
+          <div class="footer-nav"><button class="btn" data-go="responsible">← Responsible use</button><button class="btn primary" id="finishButton">Complete tutorial ✓</button></div>
+        </section>
+
+        <section class="module" data-module="curriculum">
+          <div class="module-header"><div><div class="eyebrow">Curriculum map</div><h2>The complete learning path</h2><p>Use this as a live workshop agenda, self-paced course, or team enablement program.</p></div><span class="pill">90–120 minutes</span></div>
+          <div class="card">
+            <table>
+              <tr><th>Module</th><th>Outcome</th><th>Demo</th><th>Time</th></tr>
+              <tr><td>1. Foundations</td><td>Choose the right surface</td><td>Autonomy ladder</td><td>10m</td></tr>
+              <tr><td>2. Inline</td><td>Guide and review suggestions</td><td>Generate a small function</td><td>10m</td></tr>
+              <tr><td>3. Chat</td><td>Write grounded prompts</td><td>Prompt workshop</td><td>15m</td></tr>
+              <tr><td>4. Understand</td><td>Map an unfamiliar repo</td><td>Evidence-backed trace</td><td>10m</td></tr>
+              <tr><td>5. Edit</td><td>Implement safe multi-file changes</td><td>Feature + tests</td><td>15m</td></tr>
+              <tr><td>6. Agents</td><td>Delegate bounded outcomes</td><td>Debugging mission</td><td>15m</td></tr>
+              <tr><td>7. GitHub</td><td>Work issue-to-PR</td><td>Coding agent workflow</td><td>10m</td></tr>
+              <tr><td>8. Customize</td><td>Encode team practices</td><td>Instructions + MCP</td><td>10m</td></tr>
+              <tr><td>9. Responsible use</td><td>Review and govern safely</td><td>Pre-merge checklist</td><td>10m</td></tr>
+              <tr><td>10. Capstone</td><td>Ship end to end</td><td>Saved-search feature</td><td>30–45m</td></tr>
+            </table>
+          </div>
+          <div class="footer-nav"><button class="btn" data-go="welcome">← Welcome</button><button class="btn primary" data-go="foundations">Begin module 1 →</button></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const modules = [
+      { id: "welcome", title: "Welcome", num: "00" },
+      { id: "foundations", title: "Foundations", num: "01" },
+      { id: "inline", title: "Inline coding", num: "02" },
+      { id: "chat", title: "Chat & prompting", num: "03" },
+      { id: "understand", title: "Understand code", num: "04" },
+      { id: "edit", title: "Edit & refactor", num: "05" },
+      { id: "agents", title: "Agents & CLI", num: "06" },
+      { id: "github", title: "GitHub workflow", num: "07" },
+      { id: "customize", title: "Customization", num: "08" },
+      { id: "responsible", title: "Responsible use", num: "09" },
+      { id: "capstone", title: "Capstone", num: "10" }
+    ];
+    const checksByModule = {
+      foundations: ["f1"], inline: ["i1", "i2"], chat: ["c1"], understand: ["u1"],
+      edit: ["e1", "e2"], agents: ["a1"], github: ["g1"], customize: ["x1", "x2"],
+      responsible: ["r1", "r2", "r3", "r4", "r5", "r6"],
+      capstone: ["k1", "k2", "k3", "k4", "k5", "k6"]
+    };
+    const allChecks = Object.values(checksByModule).flat();
+    const state = JSON.parse(localStorage.getItem("copilotTutorialState") || "{}");
+    state.checks ||= {};
+    state.current ||= "welcome";
+
+    function save() {
+      localStorage.setItem("copilotTutorialState", JSON.stringify(state));
+    }
+    function moduleDone(id) {
+      const ids = checksByModule[id];
+      return ids && ids.every(check => state.checks[check]);
+    }
+    function renderNav() {
+      const nav = document.getElementById("navList");
+      nav.innerHTML = modules.map(item => `
+        <button class="nav-item ${item.id === state.current ? "active" : ""} ${moduleDone(item.id) ? "done" : ""}" data-go="${item.id}" data-title="${item.title.toLowerCase()}">
+          <span class="nav-num">${item.num}</span><span>${item.title}</span><span class="nav-check">✓</span>
+        </button>`).join("");
+    }
+    function updateProgress() {
+      const complete = allChecks.filter(id => state.checks[id]).length;
+      const pct = Math.round((complete / allChecks.length) * 100);
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressText").textContent = `${pct}%`;
+    }
+    function go(id) {
+      if (!document.querySelector(`[data-module="${id}"]`)) return;
+      state.current = id;
+      save();
+      document.querySelectorAll(".module").forEach(el => el.classList.toggle("active", el.dataset.module === id));
+      const meta = modules.find(item => item.id === id);
+      document.getElementById("topbarTitle").textContent = meta ? `${meta.num} · ${meta.title}` : "Curriculum";
+      document.getElementById("nextTop").textContent = id === "capstone" ? "Finish ✓" : "Next module →";
+      renderNav();
+      document.getElementById("sidebar").classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function next() {
+      const index = modules.findIndex(item => item.id === state.current);
+      if (index >= 0 && index < modules.length - 1) go(modules[index + 1].id);
+      else if (state.current === "capstone") finish();
+      else go("foundations");
+    }
+    function finish() {
+      const remaining = allChecks.filter(id => !state.checks[id]).length;
+      alert(remaining ? `Great progress. ${remaining} checklist item${remaining === 1 ? "" : "s"} remain.` : "Tutorial complete. You are ready to use Copilot from first prompt through pull request.");
+    }
+
+    renderNav();
+    document.querySelectorAll("[data-check]").forEach(input => {
+      input.checked = !!state.checks[input.dataset.check];
+      input.addEventListener("change", () => {
+        state.checks[input.dataset.check] = input.checked;
+        save();
+        updateProgress();
+        renderNav();
+      });
+    });
+    updateProgress();
+    go(state.current);
+
+    document.addEventListener("click", event => {
+      const goButton = event.target.closest("[data-go]");
+      if (goButton) go(goButton.dataset.go);
+      const copyButton = event.target.closest(".copy");
+      if (copyButton) {
+        const box = copyButton.parentElement;
+        const text = [...box.childNodes].filter(node => node !== copyButton).map(node => node.textContent).join("").trim();
+        navigator.clipboard.writeText(text);
+        copyButton.textContent = "Copied";
+        setTimeout(() => copyButton.textContent = "Copy", 1200);
+      }
+    });
+    document.getElementById("nextTop").addEventListener("click", next);
+    document.getElementById("finishButton").addEventListener("click", finish);
+    document.getElementById("menuButton").addEventListener("click", () => document.getElementById("sidebar").classList.toggle("open"));
+    document.getElementById("resetButton").addEventListener("click", () => {
+      if (!confirm("Reset all tutorial progress?")) return;
+      state.checks = {};
+      state.current = "welcome";
+      save();
+      document.querySelectorAll("[data-check]").forEach(input => input.checked = false);
+      updateProgress();
+      go("welcome");
+    });
+    document.getElementById("search").addEventListener("input", event => {
+      const query = event.target.value.toLowerCase().trim();
+      document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.toggle("hidden-by-search", query && !item.dataset.title.includes(query));
+      });
+    });
+    document.querySelectorAll(".tabs").forEach(tabset => {
+      tabset.addEventListener("click", event => {
+        const tab = event.target.closest(".tab");
+        if (!tab) return;
+        const card = tab.closest(".card");
+        card.querySelectorAll(".tab").forEach(el => el.classList.toggle("active", el === tab));
+        card.querySelectorAll(".tab-panel").forEach(panel => panel.classList.toggle("active", panel.dataset.panel === tab.dataset.tab));
+      });
+    });
+
+    document.getElementById("improvePrompt").addEventListener("click", () => {
+      const input = document.getElementById("promptInput").value.trim();
+      document.getElementById("promptOutput").textContent =
+`Goal
+Add accessible client- and server-side validation to the signup form so users can correct errors before account creation.
+
+Context
+Inspect the existing signup UI, request schema, API error envelope, and form tests. Reuse existing form controls and validation helpers.
+
+Constraints
+- Preserve the current visual design and API contract.
+- Validate email format, password policy, and required fields.
+- Never reveal whether an email already belongs to an account.
+- Keep validation messages accessible and associated with their fields.
+
+Done
+- Invalid submissions are blocked with actionable field-level messages.
+- Server validation remains authoritative and maps safely to the form.
+- Add focused tests for valid, invalid, duplicate-email, and keyboard/screen-reader behavior.
+- Run the smallest relevant checks and summarize the change.
+
+Original request: ${input}`;
+      document.getElementById("promptScore").innerHTML = ["Goal ✓", "Context ✓", "Constraints ✓", "Done ✓"].map(x => `<span>${x}</span>`).join("");
+    });
+    document.querySelectorAll(".quiz-option").forEach(option => {
+      option.addEventListener("click", () => {
+        const correct = option.dataset.correct === "true";
+        const feedback = document.getElementById("quizFeedback");
+        feedback.textContent = correct ? "Correct — autonomy should remain scoped and reviewable." : "Not quite — passing tests alone does not justify unrelated scope.";
+        feedback.style.color = correct ? "var(--cp-success)" : "var(--cp-danger)";
+      });
+    });
+    document.addEventListener("keydown", event => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        document.getElementById("search").focus();
+      }
+      if (event.altKey && event.key === "ArrowRight") next();
+      if (event.altKey && event.key === "ArrowLeft") {
+        const index = modules.findIndex(item => item.id === state.current);
+        if (index > 0) go(modules[index - 1].id);
+      }
+    });
+  </script>
+</body>
+</html>
